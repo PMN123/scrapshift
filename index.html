@@ -1,0 +1,2068 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HqRLHD0CotttYtiQojlNl2eUT47a4WE+VzVFYii8dN0='; style-src 'sha256-7pYLzpvQ/5UW297Ss+hLPdzR9VrqtzzjQvKrET5HtTo='; worker-src blob:; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="theme-color" content="#123d34">
+  <meta name="description" content="Fit rectangular orders around visible damage in leftover sign vinyl. Inspect the proposed cuts and export a measured layout, locally in your browser.">
+  <title>Scrapshift · Vinyl cut planner</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGZpbGw9IiMxMTNkMzQiLz4KICA8cGF0aCBkPSJNOCAxOCAxOCA4SDQwTDMwIDE4SDhaTTggNDBsMTAtMTBoMjJMMzAgNDBIOFoiIGZpbGw9IiNjNGZiNzYiLz4KICA8cGF0aCBkPSJNOCAyMGgyMmwxMCA4SDE4WiIgZmlsbD0iIzc4ZGViMSIvPgo8L3N2Zz4K">
+  <style>*{box-sizing:border-box}
+:root{--ink:#142e28;--sub:#556963;--line:#dce3de;--bg:#f4f6f2;--green:#113d34;--mint:#c4fb76;--dark:#0c312a;--p:22px;color:var(--ink);background:var(--bg);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-synthesis:none}
+body,h1,h2,h3,p{margin:0}button,input,textarea{font:inherit;color:inherit}button{appearance:none;border:none;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550;cursor:pointer;transition:background .14s,color .14s,box-shadow .14s}button:disabled{cursor:default;opacity:.48}button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible,textarea:focus-visible{outline:3px solid #348aff;outline-offset:2px}
+[hidden]{display:none!important}h2{font-size:20px;letter-spacing:-.65px;line-height:1.2;font-weight:670}h3{font-size:16px}button svg{pointer-events:none}strong{font-weight:650}.visually-hidden,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip{color:var(--green)}.ico{width:18px;height:18px;flex:none;vertical-align:middle}.row{display:flex;align-items:center;gap:8px}.spread{justify-content:space-between}.wrap{width:min(1400px,92%);margin:auto}
+.mast{background:white;border-bottom:1px solid var(--line)}.mast>.wrap{height:73px}.brand{gap:11px;font-size:25px;font-weight:730;letter-spacing:-1.05px}.descriptor{font-size:14px;letter-spacing:0;font-weight:500;color:var(--sub);border-left:1px solid #ccd8d3;margin-left:8px;padding-left:19px}.mast-right{gap:25px}.local,.quiet,.info{font-size:14px}.local,.info,.hint,.intro{color:var(--sub)}.local .ico{color:#217454}.quiet{padding:7px 9px;border-radius:7px}.quiet:hover:not(:disabled),.icon:hover:not(:disabled),.info:hover:not(:disabled){background:#eaf1ed;color:var(--dark)}.icon{height:34px;width:34px;border-radius:7px}
+.sheet-line{margin:26px 0 24px;gap:16px}.title-line{gap:13px}.title-line button{font-size:34px;font-weight:680;letter-spacing:-1.45px;line-height:1.16;gap:12px}.title-line .ico{width:22px;height:22px}.badge{font-size:12px;line-height:1.4;padding:4px 9px;border-radius:6px;background:#e4e9e3;font-weight:580;color:#4c615a}.info{font-weight:450;border-radius:4px;margin:6px 0 0 -3px;padding:2px 3px;gap:9px;display:flex}.info .ico{width:16px;height:16px}.info .ico:last-child{width:14px;height:14px}.sep{width:3px;height:3px;background:currentColor;opacity:.7;border-radius:50%}
+.actions{gap:12px}.button{font-weight:590;font-size:14px;background:#fff;border:1px solid #d3dcd6;border-radius:10px;height:44px;padding:0 19px;box-shadow:0 1px 2px #12352d08}.button:hover:not(:disabled){background:#eef4ee}.button.solid{color:#fff;background:var(--green);border-color:var(--green)}.button.solid:hover:not(:disabled){background:#1b574a}.small{height:34px;padding:0 13px}
+.card{border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 2px 4px #1b362a05;min-width:0}.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(387px,32%,445px);gap:22px;align-items:start}.controls{display:grid;gap:17px;min-width:0}.board{position:relative;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:14px}
+.board-head{min-height:70px;padding:14px 19px;flex-wrap:wrap}.segmented{gap:2px;border-radius:10px;background:#f0f3f0;padding:4px}.segmented button{height:31px;padding:0 14px;border-radius:7px;font-size:13px;color:#51615c}.segmented button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #1d38301e,0 1px 1px #102f2910}.segmented button:hover{color:#0d754b;background:#fbfffa}.board-buttons{gap:10px}.board-buttons .quiet{font-size:13px}.board-buttons .icon{border:1px solid var(--line)}.board.marking .board-head{justify-content:flex-end}
+.bench{height:clamp(465px,37vw,609px);position:relative;display:grid;place-content:center;padding:15px 0 0 19px;overflow:hidden;background-color:#ecf0eb;background-image:radial-gradient(#cdd6cf 0.85px,transparent .95px);background-size:13px 13px;border-block:1px solid #e1e6e1}.plot{position:relative;background:#fff;box-shadow:0 4px 9px #132a3b27,0 0 0 1px #2436441c}.plot canvas,.plot>svg,#mark-grid{display:block;position:absolute;inset:0;width:100%;height:100%}#mark-grid{touch-action:none;cursor:crosshair}.ruler,.unit{position:absolute;pointer-events:none;font:11px/1 "SFMono-Regular",Consolas,monospace;color:#60726a}.across{top:-13px;left:0;width:100%;height:8px;border-bottom:1px solid #adbfb5}.down{left:-13px;top:0;width:8px;height:100%;border-right:1px solid #adbfb5}.unit{left:-32px;top:-27px}.ruler span{position:absolute;display:block;text-align:center}.across span{height:4px;border-left:1px solid #9cb0a6;bottom:0}.across .long{height:21px;line-height:11px;width:38px;transform:translateX(-50%);border:none}.long:after{content:"";position:absolute;background:#81958c}.across .long:after{bottom:0;left:50%;width:1px;height:6px}.down span{border-top:1px solid #9cb0a6;width:4px;right:0}.down .long{width:42px;transform:translateY(-50%);text-align:right;padding-right:10px;border:none}.down .long:after{right:0;top:50%;width:6px;height:1px}.piece{cursor:default}.piece text{pointer-events:none}.part-name{font-weight:650;letter-spacing:-.02em}.drawing-no,.part-size{font-family:"SFMono-Regular",Consolas,monospace}.piece.highlight .piece-fill{fill:#3fba6d;fill-opacity:.42;stroke:#dbff92;stroke-width:2}
+.board-foot,.mark-foot{display:flex;align-items:center;justify-content:space-between;min-height:53px;padding:9px 21px;font-size:13px;color:var(--sub);gap:12px;flex-wrap:wrap}.legend-items{gap:19px;flex-wrap:wrap}.legend-items span{display:flex;align-items:center;gap:7px}.key{width:14px;height:14px;border-radius:3px;background:#2045ce}.damage{background:repeating-linear-gradient(135deg,#e96d34 0 3px,#ffd0a8 3px 5px)}.detail{background:repeating-linear-gradient(135deg,#e6472e 0 3px,#ffb7a3 3px 5px)}.manual{background:repeating-linear-gradient(135deg,#5f4797 0 3px,#e1cbff 3px 5px)}.cut{background:#e2e9ff;border:1.5px solid #2654c7}.grid-label{font-variant-numeric:tabular-nums}#preview-caption,.warning-note,#warning,.problem{font-size:14px;color:#903615;padding:12px 18px;background:#fff0e7}#warning,.warning-note,.problem{border-radius:9px;margin-bottom:16px}
+.report{color:white;background:#113d34;border-color:#113d34;padding:19px var(--p) 23px;min-height:158px}.outcome-head{padding-bottom:15px;border-bottom:1px solid #ffffff27}.outcome-head button{font-size:13px;color:#e1eee7;padding:4px 0 4px 8px;gap:3px}.outcome-head button:hover:not(:disabled){background:#ffffff14;color:#fff}.outcome-head button .ico{width:16px}.result-state{gap:8px;font-weight:570;color:var(--mint)}.result-state .ico{width:21px;height:21px}.partial{color:#ffd29f}.figures{display:grid;grid-template-columns:1fr 1.25fr .7fr;margin-top:18px;gap:12px}.figures div{display:grid;gap:5px}.figures strong{font-size:33px;letter-spacing:-1.3px;font-weight:590;line-height:1.05;font-variant-numeric:tabular-nums}.figures em{font-weight:430;font-style:normal;font-size:22px;color:#c9e1d4;letter-spacing:-.5px}.figures span{font-size:13px;color:#c4ddd1}.held{margin-top:14px;font-size:13px;color:#ffdcaa;overflow-wrap:anywhere}.waiting span{display:flex;gap:8px;align-items:center;padding-top:8px;color:var(--mint);font-size:18px;font-weight:600}.waiting p{margin-top:15px;color:#daf0e5;max-width:34ch}
+.orders{padding:var(--p)}.order-heading{margin:-3px -8px 17px 0}.inline-unit{font-weight:480;color:var(--sub);font-size:13px;letter-spacing:0;margin-left:4px}.order-heading button,.below-list .quiet{font-size:13px}.order-row{display:grid;grid-template-columns:minmax(66px,1.6fr) minmax(42px,.91fr) minmax(42px,.91fr) minmax(35px,.7fr) 31px 31px 23px;align-items:center;gap:6px}.column-names{color:var(--sub);font-size:12px;font-weight:540;margin-bottom:5px}.column-names span:first-child{padding-left:6px}.column-names span:not(:first-child){text-align:center}.column-names .ico{width:14px;height:14px}#rows{display:grid;gap:8px}input,textarea{background:white;border:1px solid #dce2dd;border-radius:7px;padding:8px 10px;min-width:0;width:100%}input:hover,textarea:hover{border-color:#b2c4b8}.order-row input{font-size:14px;text-align:center;padding:7px 1px;height:37px;font-variant-numeric:tabular-nums}.order-row input:first-child{text-align:left;padding:7px 8px;font-weight:500}.order-row.highlight input{border-color:#70aa8a}.switch,.remove{height:32px;border-radius:7px;color:#6f8179}.switch .ico{width:16px;height:16px}.switch[aria-pressed=true]{background:#e0f4e9;color:#12694d}.rush[aria-pressed=true]{background:#ffeed9;color:#a05417}.rush[aria-pressed=true] .ico{fill:currentColor}.switch:hover,.remove:hover{box-shadow:0 0 0 1px #98afa4}.remove:hover{color:#a54134}.below-list{margin:10px 0 11px -7px}.below-list .quiet{color:#196148}#count{font-size:12px;color:var(--sub)}#count.too-many{color:#a43819}.order-key{padding:16px 0 17px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);gap:18px}.order-key span{gap:5px}.order-key .ico{width:14px;height:14px}.button.run{display:flex;width:100%;height:46px;border:0;background:var(--mint);color:#133519;font-size:15px}.button.run:hover:not(:disabled){background:#b0ef5c}.run .ico{width:19px;height:19px}
+.trail{margin-top:21px;padding:18px 24px 21px}.trail h2{font-size:18px}.trail p{font-size:13px;color:var(--sub);margin-top:12px}.steps{display:flex;align-items:center;gap:9px;margin-top:12px}.step{gap:12px;padding:12px;text-align:left;justify-content:flex-start;flex:1;border:1px solid var(--line);border-radius:10px}.step:hover,.step[aria-pressed=true]{background:#f1f8f2;border-color:#83aa91}.node{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e8eeeb}.veto .node{background:#fff0e7;color:#a54619}.finish .node{background:#daf2de;color:#216943}.step-copy,.choice div,.file-out span{display:grid;gap:1px}.step-copy small,.choice small,.file-out small{color:var(--sub);font-weight:420;font-size:13px}.connector{color:#7b8d83}footer{color:var(--sub);font-size:13px;padding:14px 0 28px}footer button.quiet{font-size:13px}
+body.expanded,body:has(dialog[open]){overflow:hidden}.expanded .board{position:fixed;inset:0;border-radius:0;z-index:5}.expanded .bench{flex:1;height:auto}dialog{border:none;padding:0;width:min(540px,94vw);border-radius:18px;max-height:91dvh;box-shadow:0 25px 90px #081f2540;color:var(--ink)}dialog::backdrop{background:#0a211f80;backdrop-filter:blur(3px)}.modal-head{padding:21px 23px 17px 26px;position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:1}.modal-head h2{font-size:22px}#content{padding:22px 26px 25px}.intro{margin-bottom:18px}.hint{font-size:13px;margin-top:13px}.problem{margin:12px 0 0}.choices,.files,.trace-list{display:grid;gap:10px}.choice,.file-out{padding:14px;gap:14px;border:1px solid var(--line);border-radius:12px;text-align:left;justify-content:flex-start}.choice:hover,.file-out:hover:not(:disabled){background:#f2f8f4;border-color:#78af92}.choice>.ico:last-child,.file-out>.ico:last-child{margin-left:auto}.swatch{width:42px;height:49px;flex:none;transform:skew(-5deg);border-radius:5px}.cobalt{background:#2045ce}.citrus{background:#edc13f}.jade{background:#09796b}.fields{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}label{font-weight:550;font-size:14px}label span{color:var(--sub);font-size:12px;font-weight:450}label input{margin-top:6px}.modal-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:23px}.file-zone{border:1px dashed #9eb6a7;background:#f4f8f4;display:block;padding:13px;border-radius:9px;margin-bottom:17px}.file-zone input{border:0;background:none;padding:4px 0}.file-zone .ico{margin-right:8px}.preview{display:flex;align-items:center;gap:18px;margin:10px 0 16px;font-size:13px}.preview canvas{width:120px}textarea,.mono,.scroll-table{font:13px/1.6 "SFMono-Regular",Consolas,monospace;resize:vertical}.guide{padding-left:20px}.guide li{padding-left:4px;margin-bottom:13px}details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:590;cursor:pointer}details p{margin-top:9px;font-size:14px;color:var(--sub)}.trace-modal,.export-modal{width:min(590px,94vw)}.trace-block{padding:13px 15px 16px;border-radius:12px;border:1px solid var(--line)}.trace-block p{font-size:14px;color:#445954;margin-block:6px 9px}.mono{font-size:11px;color:#526763}.trace-block.final{background:#eef8f0}.scroll-table{max-height:31vh;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:14px}table{width:100%;text-align:left;white-space:nowrap;border-collapse:collapse;font-size:13px}th,td{padding:5px 9px;border-bottom:1px solid #e8ece9}th{background:var(--bg);position:sticky;top:0}.file-out{padding:10px 13px}.file-out span{gap:0}.file-out small{font-size:12px}#print{display:none}
+@media(max-width:1170px){.wrap{width:95%}.workspace{gap:14px;grid-template-columns:minmax(0,1fr) 375px}:root{--p:17px}.board-head{padding:12px}.segmented button{padding:0 10px}.board-buttons{gap:3px}.bench{height:clamp(400px,41vw,495px)}.board-foot{padding:11px 14px}.legend-items{gap:11px}.step{gap:7px}.steps{gap:6px}}
+@media(max-width:960px){.workspace{grid-template-columns:minmax(0,1fr)}.controls{grid-template-columns:minmax(220px,.85fr) minmax(370px,1.15fr);align-items:start}.wrap{width:93%}.bench{height:57vw}.figures{gap:8px}.figures strong{font-size:27px}.steps{display:grid;grid-template-columns:repeat(2,1fr)}.connector{display:none}.sheet-line{margin:18px 0}.title-line button{font-size:29px}}
+@media(max-width:700px){:root{--p:16px}.wrap{width:calc(100% - 26px)}.mast>.wrap{height:59px}.brand{font-size:22px;gap:7px}.brand>svg{width:33px}.descriptor,.local{display:none}.sheet-line{align-items:flex-start;flex-direction:column;gap:13px}.title-line button{font-size:27px}.actions{width:100%;gap:9px}.actions .button{flex:1;height:40px;padding:0 9px}.info{font-size:13px}.controls{grid-template-columns:minmax(0,1fr);gap:14px}.board-head{gap:8px;min-height:auto}.board-head .segmented{order:2;flex:1 0 100%;justify-content:center}.segmented button{flex:1;white-space:nowrap;font-size:12px;padding:0 4px}.board-buttons{width:100%;justify-content:space-between}.board-head{padding:8px 11px 11px}.bench{height:65vw;padding:10px 0 0 10px}.ruler,.unit{font-size:8px}.unit{left:-24px;top:-21px}.across{top:-10px}.across .long{height:16px}.down{left:-10px}.down .long{padding-right:7px}.board-foot,.mark-foot{min-height:42px;font-size:11px;gap:6px}.legend-items{gap:9px}.legend-items span{gap:4px}.key{width:11px;height:11px}.report{min-height:0;padding:14px 18px 17px}.outcome-head{padding-bottom:10px}.figures{margin-top:12px}.figures div{gap:2px}.figures span{font-size:12px}.order-row{grid-template-columns:minmax(54px,1fr) 40px 40px 34px 29px 29px 22px;gap:4px}.order-row input{font-size:13px}.order-row input:first-child{padding-inline:4px}.trail{margin-top:14px;padding:16px}.step{padding:9px;font-size:13px}.step-copy small{font-size:11px}.node{width:23px;height:23px}.node .ico{width:15px;height:15px}footer{flex-wrap:wrap}.modal-head,#content{padding:16px}.fields label{font-size:12px}.modal-actions{flex-wrap:wrap}.choice{gap:10px;font-size:14px}.title-line h1{line-height:1}.mark-foot .row{gap:2px}}
+@media(max-width:380px){.grid-label{display:none}.order-row{grid-template-columns:minmax(44px,1fr) 34px 34px 29px 25px 25px 20px;gap:3px}.actions .button,.quiet{font-size:13px}.order-key{gap:10px}.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body>*:not(#print){display:none!important}#print{display:block}body,:root{background:white;color:black}#print svg{display:block;width:100%;height:43vh;margin:10px auto}#print h1{font-size:19pt}#print p{font-size:10pt;margin:7px 0}#print table{font-size:9pt}#print th,#print td{padding:2px 6px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to planner</a>
+<header class="mast">
+  <div class="wrap row spread">
+    <div class="row brand">
+      <svg width="39" height="39" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect width="48" height="48" rx="12" fill="#113d34"/>
+        <path d="M8 18 18 8H40L30 18H8ZM8 40l10-10h22L30 40H8Z" fill="#c4fb76"/>
+        <path d="M8 20h22l10 8H18Z" fill="#78deb1"/>
+      </svg>
+      <span>Scrapshift</span><span class="descriptor">Vinyl cut planner</span>
+    </div>
+    <div class="row mast-right">
+      <span class="local row" title="Photos and orders stay in this tab."><i data-icon="shield"></i>Runs locally</span>
+      <button id="guide" class="quiet"><i data-icon="help"></i>Quick guide</button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="work">
+  <section class="sheet-line row spread" aria-label="Current sheet and export">
+    <div>
+      <div class="row title-line">
+        <h1><button id="samples" aria-haspopup="dialog" title="Choose a sample or reset this sheet"><span id="sheet-title">Cobalt blue</span><i data-icon="chevron"></i></button></h1>
+        <span class="badge" id="source-tag">Sample</span>
+      </div>
+      <button class="info" id="settings" title="Edit sheet measurements"><i data-icon="ruler"></i><span id="dimensions">600 × 400 mm</span><span class="sep"></span><span id="allowance">5 mm allowance</span><i data-icon="pencil"></i></button>
+    </div>
+    <div class="row actions">
+      <button id="upload" class="button"><i data-icon="upload"></i>Load photo</button>
+      <button id="export" class="button solid" disabled><i data-icon="download"></i>Export plan</button>
+    </div>
+  </section>
+
+  <noscript>Enable JavaScript to run the inspection and planner on this device.</noscript>
+  <div id="warning" role="alert" hidden></div>
+  <div class="workspace">
+    <section class="board card" aria-label="Remnant and candidate layouts" id="board">
+      <div class="board-head row spread">
+        <div id="views" class="segmented row" role="group" aria-label="Layout stage"></div>
+        <div class="row board-buttons">
+          <button class="quiet" id="mark" aria-pressed="false"><i data-icon="brush"></i>Mark damage</button>
+          <button id="expand" class="icon" title="Enlarge layout" aria-label="Enlarge layout"><i data-icon="expand"></i></button>
+        </div>
+      </div>
+      <div class="bench" id="bench">
+        <div class="plot" id="plot">
+          <canvas id="scan" aria-hidden="true"></canvas>
+          <svg id="overlay" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan view" preserveAspectRatio="none"></svg>
+          <div aria-hidden="true" class="ruler across" id="x-axis"></div>
+          <div aria-hidden="true" class="ruler down" id="y-axis"></div>
+          <span class="unit">mm</span>
+          <div id="mark-grid" tabindex="0" role="application" aria-label="Exclude grid cells. Move with arrows and toggle a cell with space or enter." hidden></div>
+        </div>
+        <div id="view-status" class="visually-hidden" role="status"></div>
+      </div>
+      <div class="board-foot" id="legend"></div>
+      <div class="mark-foot" id="mark-foot" hidden>
+        <span id="marks" aria-live="polite"></span>
+        <div class="row"><button id="clear-marks" class="quiet">Clear</button><button id="discard-marks" class="quiet">Cancel</button><button id="apply-marks" class="button small solid">Replan</button></div>
+      </div>
+      <div id="preview-caption" aria-live="polite" hidden></div>
+    </section>
+    <aside class="controls" aria-label="Plan and orders">
+      <section id="outcome" class="report card" aria-label="Plan summary"></section>
+      <section class="orders card" aria-label="Cut list">
+        <div class="row spread order-heading">
+          <h2>Cut list <span class="inline-unit">mm</span></h2>
+          <button class="quiet" id="import"><i data-icon="table"></i>Import CSV</button>
+        </div>
+        <div class="order-row column-names" aria-hidden="true">
+          <span>Part ID</span><span>W</span><span>H</span><span>Qty</span>
+          <span title="Allow 90° rotation"><i data-icon="rotate"></i></span>
+          <span title="Rush priority"><i data-icon="flag"></i></span><span></span>
+        </div>
+        <div id="rows"></div>
+        <div class="row spread below-list">
+          <button id="add" class="quiet"><i data-icon="plus"></i>Add part</button>
+          <span id="count"></span>
+        </div>
+        <div class="row order-key"><span class="row"><i data-icon="rotate"></i>Allow rotation</span><span class="row"><i data-icon="flag"></i>Rush priority</span></div>
+        <button id="run" class="button run"><i data-icon="play"></i>Run planner</button>
+      </section>
+    </aside>
+  </div>
+  <section class="trail card" id="trail" aria-label="Inspection history"></section>
+  <footer class="row spread"><span>Check the physical sheet and dimensions before cutting.</span><button id="reset" class="quiet"><i data-icon="reset"></i>Restore sample</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="modal-head row spread"><h2 id="modal-title"></h2><button class="icon" id="close" aria-label="Close dialog"><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div class="visually-hidden" role="status" id="announce"></div>
+<div id="print" aria-hidden="true"></div>
+<script type="module">const packagedWorker="const modules = Object.create(null);\n\nmodules['input.mjs']=(()=>{\n// The same contract is used by the UI, worker and replay tool.\nconst limits = Object.freeze({\n  pieces: 18, maxEdge: 3000, maxGrid: 40, tilePx: 32,\n  csvBytes: 8192, fileBytes: 12 * 1024 * 1024, pixels: 24000000\n});\nconst csvHeader = 'id,width_mm,height_mm,qty,rotate,rush';\n\nfunction integer(n, min, max, label) {\n  if (!Number.isInteger(n) || n < min || n > max) {\n    throw new Error(`${label} must be a whole number from ${min} to ${max}.`);\n  }\n  return n;\n}\n\nfunction stock(width, height, pad) {\n  integer(width, 50, limits.maxEdge, 'Sheet width');\n  integer(height, 50, limits.maxEdge, 'Sheet height');\n  integer(pad, 0, 10, 'Edge allowance');\n  // Leave incomplete right and bottom tiles out of the search domain.\n  const pitch = [5, 10, 20, 25, 40, 50, 75, 100]\n    .find(p => Math.max(width, height) <= p * limits.maxGrid);\n  const cols = Math.floor(width / pitch), rows = Math.floor(height / pitch);\n  if (Math.min(cols, rows) < 4) {\n    throw new Error('Use a wider remnant. Both sides must span at least four grid cells.');\n  }\n  const pxWidth = Math.ceil(width * limits.tilePx / pitch);\n  const pxHeight = Math.ceil(height * limits.tilePx / pitch);\n  return {width, height, pad, pitch, cols, rows, pxWidth, pxHeight};\n}\n\nfunction orderBook(orders) {\n  if (!Array.isArray(orders) || !orders.length || orders.length > limits.pieces) {\n    throw new Error(`Enter between 1 and ${limits.pieces} cut lines.`);\n  }\n  const ids = new Set(), pieces = [];\n  const clean = orders.map((order, i) => {\n    const {id, w, h, qty, rotate, rush} = order || {};\n    const label = 'Line ' + (i + 1);\n    if (typeof id !== 'string' || !/^[A-Za-z][A-Za-z0-9_-]{0,15}$/.test(id)) {\n      throw new Error(label + ' needs a short ID. Start with a letter, then use up to 15 letters, digits, dashes or underscores.');\n    }\n    if (ids.has(id.toLowerCase())) throw new Error('Use a unique ID for ' + id + '.');\n    ids.add(id.toLowerCase());\n    integer(w, 1, limits.maxEdge, id + ' width');\n    integer(h, 1, limits.maxEdge, id + ' height');\n    integer(qty, 1, limits.pieces, id + ' quantity');\n    if (typeof rotate !== 'boolean' || typeof rush !== 'boolean') {\n      throw new Error('Specify rotate and rush for ' + id + '.');\n    }\n    if (pieces.length + qty > limits.pieces) {\n      throw new Error(`Plan up to ${limits.pieces} individual pieces at a time. Reduce a quantity or split this order.`);\n    }\n    for (let n = 1; n <= qty; n++) pieces.push({key: id + '.' + n, id, w, h, rotate, rush});\n    return {id, w, h, qty, rotate, rush};\n  });\n  return {orders: clean, pieces};\n}\n\nfunction cells(values, size) {\n  if (!Array.isArray(values) || values.length > size || new Set(values).size !== values.length) {\n    throw new Error('Invalid or duplicate cell marks.');\n  }\n  return values.map(v => integer(v, 0, size - 1, 'Cell number')).sort((a, b) => a - b);\n}\n\nfunction settings(config) {\n  if (!config || typeof config !== 'object') throw new Error('Missing sheet and orders.');\n  const sheet = stock(config.width, config.height, config.pad);\n  const manual = cells(config.manual ?? [], sheet.cols * sheet.rows);\n  return {...sheet, ...orderBook(config.orders), manual};\n}\n\nfunction parseOrders(text) {\n  if (typeof text !== 'string' || text.length > limits.csvBytes) throw new Error('Use a CSV under 8 KB.');\n  const lines = text.trim().replace(/^\\uFEFF/, '').split(/\\r\\n?|\\n/);\n  if (lines.shift()?.trim().toLowerCase() !== csvHeader) {\n    throw new Error('Use the CSV header ' + csvHeader + '.');\n  }\n  const rows = lines.map((line, i) => {\n    const fields = line.split(',').map(v => v.trim());\n    if (fields.length !== 6 || !fields.slice(1,4).every(v => /^\\d{1,4}$/.test(v)) ||\n        !fields.slice(4).every(v => /^[01]$/.test(v))) {\n      throw new Error(`CSV row ${i + 2} needs an ID, three integers and two flags (0 or 1).`);\n    }\n    const [id, w, h, qty, rotate, rush] = fields;\n    return {id, w: +w, h: +h, qty: +qty, rotate: rotate === '1', rush: rush === '1'};\n  });\n  return orderBook(rows).orders;\n}\n\nfunction writeOrders(orders) {\n  return [csvHeader, ...orderBook(orders).orders.map(o =>\n    [o.id, o.w, o.h, o.qty, +o.rotate, +o.rush].join(','))].join('\\r\\n') + '\\r\\n';\n}\n\n// Preflight container dimensions before asking the browser to decompress a file.\n// The platform decoder remains authoritative. No SVG, animated PNG or external references.\nfunction imageHeader(bytes) {\n  if (!(bytes instanceof Uint8Array) || bytes.length < 24 || bytes.length > limits.fileBytes) {\n    throw new Error('Choose a valid JPG or PNG under 12 MB.');\n  }\n  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);\n  let width = 0, height = 0, type;\n  if (view.getUint32(0) === 0x89504e47 && view.getUint32(4) === 0x0d0a1a0a &&\n      view.getUint32(8) === 13 && view.getUint32(12) === 0x49484452) {\n    width = view.getUint32(16);\n    height = view.getUint32(20);\n    type = 'image/png';\n    for (let i = 8; i + 12 <= bytes.length;) {\n      const tag = view.getUint32(i + 4);\n      if (tag === 0x6163544c) throw new Error('Use a still PNG or JPEG.');\n      if (tag === 0x49444154) break;\n      i += view.getUint32(i) + 12;\n    }\n  } else if (view.getUint16(0) === 0xffd8) {\n    type = 'image/jpeg';\n    let i = 2;\n    while (i + 8 < bytes.length && bytes[i] === 255) {\n      while (i < bytes.length && bytes[i] === 255) i++;\n      if (i + 7 >= bytes.length) break;\n      const marker = bytes[i++], length = view.getUint16(i);\n      if (length < 2 || i + length > bytes.length || marker === 0xda || marker === 0xd9) break;\n      if ((marker === 0xc0 || marker === 0xc1 || marker === 0xc2) && length >= 8) {\n        height = view.getUint16(i + 3);\n        width = view.getUint16(i + 5);\n        break;\n      }\n      i += length;\n    }\n  }\n  if (!width || !height) throw new Error('Choose a still RGB JPEG or PNG, cropped to the sheet.');\n  if (width * height > limits.pixels || Math.max(width, height) > 12000) {\n    throw new Error('Resize the image to at most 24 megapixels and 12,000 pixels per side.');\n  }\n  if (Math.min(width, height) < 96) throw new Error('Use an image with at least 96 pixels per side.');\n  return {width, height, type};\n}\n\nfunction checkScale(width, height, sheet) {\n  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 96 || height < 96 ||\n      width * height > limits.pixels) throw new Error('Check the resolution of your photo.');\n  if (Math.abs(width * sheet.height - height * sheet.width) * 50 > height * sheet.width) {\n    throw new Error('Photo proportions do not match the sheet. Crop to its edges or correct the dimensions (2% tolerance).');\n  }\n  if (Math.min(width / sheet.cols, height / sheet.rows) < 8) {\n    throw new Error('Use a sharper photo with at least 8 pixels per grid cell.');\n  }\n}\n\nreturn {limits,csvHeader,stock,orderBook,cells,settings,parseOrders,writeOrders,imageHeader,checkScale};\n})();\n\nmodules['vision.mjs']=(()=>{\nconst { limits }=modules['input.mjs'];\n\n// Two resolutions are deliberate. The scout is cheap and finds broad tears.\n// The verifier examines connected details only under proposed footprints.\nconst side = limits.tilePx, area = side * side;\nconst coarseSamples = 64, coarseMinimum = 12;\nconst minGroup = 7, minHits = 32;\n\nfunction median(hist, n) {\n  let count = 0;\n  for (let i=0; i<hist.length; i++) {\n    count += hist[i];\n    if (count * 2 >= n) return i;\n  }\n  return 0;\n}\n\nfunction offset(sheet, cell) {\n  return ((cell % sheet.cols) * side + Math.floor(cell / sheet.cols) * sheet.pxWidth * side) * 4;\n}\n\nfunction residual(rgba, i, rgb) {\n  return Math.max(Math.abs(rgba[i]-rgb[0]), Math.abs(rgba[i+1]-rgb[1]), Math.abs(rgba[i+2]-rgb[2]));\n}\n\nfunction scout(sheet, pixels) {\n  if (!(pixels instanceof Uint8ClampedArray) || pixels.length !== sheet.pxWidth * sheet.pxHeight * 4) {\n    throw new Error('This scan has the wrong dimensions. Choose it again.');\n  }\n  for (let i=3; i<pixels.length; i+=4) {\n    if (pixels[i] !== 255) throw new Error('Choose a photo without transparency.');\n  }\n  const count = sheet.cols*sheet.rows, total = count*coarseSamples;\n  const channels = Array.from({length:3},() => new Uint32Array(256));\n  const points = new Uint32Array(total);\n  let k=0;\n  for (let cell=0;cell<count;cell++) {\n    const start = offset(sheet,cell);\n    for (let y=2; y<side; y+=4) {\n      for (let x=2; x<side; x+=4) {\n        const i = start + 4*(x+y*sheet.pxWidth);\n        points[k++]=i;\n        for (let c=0;c<3;c++) channels[c][pixels[i+c]]++;\n      }\n    }\n  }\n  const background = channels.map(hist => median(hist,total));\n  const distances = new Uint32Array(256);\n  for (const i of points) distances[residual(pixels,i,background)]++;\n  const dispersion = median(distances,total);\n  const cutoff = Math.max(28, 4*dispersion + 6);\n  const coarse = [];\n  let anomalous = 0;\n  for (let cell=0;cell<count;cell++) {\n    let hits=0;\n    for (let j=0; j<coarseSamples; j++) {\n      if (residual(pixels,points[cell*coarseSamples+j],background) >= cutoff) hits++;\n    }\n    if (hits >= coarseMinimum) coarse.push(cell);\n    anomalous += hits;\n  }\n  if (dispersion > 16 || anomalous > .35 * total) {\n    throw new Error('The scan is too uneven for this model. Use plain, single-color vinyl with flat lighting and no surrounding table.');\n  }\n  return {background, dispersion, cutoff, coarse, coarseSamples, coarseMinimum, minGroup, minHits};\n}\n\n// 8-connected flood fill. A connected line has stronger evidence than\n// scattered sensor noise of equal area. The decision is a rule, not a probability.\nfunction examine(sheet, pixels, model, cell) {\n  const start=offset(sheet,cell), span=side+2;\n  const mask = new Uint8Array(span*span);\n  let hits=0;\n  for (let y=0; y<side; y++) {\n    let i = start + y*sheet.pxWidth*4;\n    for (let x=0;x<side; x++,i+=4) {\n      if (residual(pixels,i,model.background) >= model.cutoff) {\n        mask[(y+1)*span+x+1]=1;\n        hits++;\n      }\n    }\n  }\n  let largest=0;\n  if (hits) {\n    const stack=new Uint16Array(area);\n    const offsets=[-span-1,-span,1-span,-1,1,span-1,span,span+1];\n    for (let i=span+1;i<mask.length-span;i++) {\n      if (!mask[i]) continue;\n      mask[i]=0;\n      stack[0]=i;\n      let tail=1;\n      for (let j=0;j<tail;j++) {\n        const pos=stack[j];\n        for (const d of offsets) {\n          const next=pos+d;\n          if (mask[next]) {\n            mask[next]=0;\n            stack[tail++]=next;\n          }\n        }\n      }\n      largest=Math.max(largest,tail);\n    }\n  }\n  return {cell, hits, largest};\n}\n\nfunction failsInspection(check) {\n  return check.hits >= minHits || check.largest >= minGroup;\n}\n\nreturn {scout,examine,failsInspection};\n})();\n\nmodules['nest.mjs']=(()=>{\n// Anytime rectangular nesting. A top-left scan seeds a feasible incumbent.\n// Bounded beams then vary piece order, keep several competing positions\n// and can deliberately defer a piece.\n// Only complete placements enter the incumbent, even on a mid-scan budget cut.\n\nfunction nestItem(piece, pitch, pad, cols, rows) {\n  const { key, w, h, rotate, rush } = piece;\n  if (typeof key !== 'string' || !key || typeof rotate !== 'boolean' ||\n      typeof rush !== 'boolean' || !Number.isSafeInteger(w) || w < 1 ||\n      !Number.isSafeInteger(h) || h < 1 || !Number.isSafeInteger(w * h * 18)) {\n    throw new TypeError('Each blank needs a key, positive integer sizes and boolean options.');\n  }\n  const cw = Math.ceil((w + 2 * pad) / pitch);\n  const ch = Math.ceil((h + 2 * pad) / pitch);\n  const shapes = [{ cw, ch, rotated: false }];\n  if (rotate && cw !== ch) shapes.push({ cw: ch, ch: cw, rotated: true });\n  return {\n    key, rush, area: w * h, cells: cw * ch,\n    shapes: shapes.filter(s => s.cw <= cols && s.ch <= rows)\n  };\n}\n\n// Relax the geometry to free area. Cheapest reservations give an upper bound\n// on rush count and then total count. Largest nominal areas bound the tie-break.\n// The bounds rank partial paths and prune only strictly dominated outcomes.\nfunction nestBound(items) {\n  const groups = [true, false].map(rush => {\n    const group = items.filter(p => p.rush === rush);\n    const costs = group.map(p => p.cells).sort((a, b) => a - b);\n    const areas = group.map(p => p.area).sort((a, b) => b - a);\n    return { urgent: rush, costs, areas };\n  });\n  return state => {\n    let free = state.free;\n    let count = state.placements.length;\n    let rush = state.rush;\n    let area = state.area;\n    for (const { urgent, costs, areas } of groups) {\n      for (let i = 0; i < costs.length && free >= costs[i]; i++) {\n        free -= costs[i];\n        count++;\n        area += areas[i];\n        if (urgent) rush++;\n      }\n    }\n    return { state, rush, count, area };\n  };\n}\n\nfunction nestCompare(a, b) {\n  return b.rush - a.rush || b.placements.length - a.placements.length ||\n    b.area - a.area || a.bottom - b.bottom || a.right - b.right ||\n    a.sumY - b.sumY || a.sumX - b.sumX;\n}\n\nfunction nestRank(a, b) {\n  return b.rush - a.rush || b.count - a.count || b.area - a.area ||\n    b.state.rush - a.state.rush || b.state.placements.length - a.state.placements.length ||\n    b.state.area - a.state.area || a.state.cost - b.state.cost;\n}\n\n// A reusable summed-area table makes both collision and edge contact queries\n// constant time. The 40 x 40 maximum keeps each prefix sum within Uint16.\nfunction nestGrid(cols, rows, blocked) {\n  const stride = cols + 1;\n  const base = new Uint8Array(cols * rows);\n  for (const i of blocked) {\n    if (!Number.isInteger(i) || i < 0 || i >= base.length) {\n      throw new RangeError('A blocked cell lies outside this sheet.');\n    }\n    base[i] = 1;\n  }\n  const cells = new Uint8Array(base.length);\n  const table = new Uint16Array(stride * (rows + 1));\n  function load(placements) {\n    cells.set(base);\n    for (const { x, y, cw, ch } of placements) {\n      for (let r = y; r < y + ch; r++) {\n        cells.fill(1, r * cols + x, r * cols + x + cw);\n      }\n    }\n    for (let y = 0; y < rows; y++) {\n      let sum = 0;\n      for (let x = 0; x < cols; x++) {\n        sum += cells[y * cols + x];\n        const i = y * stride + x + 1;\n        table[i + stride] = sum + table[i];\n      }\n    }\n  }\n  function occupied(x, y, right, bottom) {\n    return table[bottom * stride + right] - table[y * stride + right] -\n      table[bottom * stride + x] + table[y * stride + x];\n  }\n  function contact(x, y, right, bottom) {\n    return (x === 0 ? bottom - y : occupied(x - 1, y, x, bottom)) +\n      (y === 0 ? right - x : occupied(x, y - 1, right, y)) +\n      (right === cols ? bottom - y : occupied(right, y, right + 1, bottom)) +\n      (bottom === rows ? right - x : occupied(x, bottom, right, bottom + 1));\n  }\n  return { load, occupied, contact, free: base.reduce((n, cell) => n - cell, base.length) };\n}\n\nfunction plan({ cols, rows, pitch, pad, pieces, blocked = [] }, { budget = 600000 } = {}) {\n  if (![cols, rows].every(n => Number.isInteger(n) && n >= 1 && n <= 40) ||\n      !Number.isSafeInteger(pitch) || pitch < 1 || !Number.isInteger(pad) || pad < 0 || pad > 10 ||\n      !Number.isSafeInteger(budget) || budget < 0 || !Array.isArray(pieces) ||\n      pieces.length > 18 || new Set(pieces.map(p => p.key)).size !== pieces.length) {\n    throw new RangeError('Invalid nesting grid, budget or blank list.');\n  }\n  const grid = nestGrid(cols, rows, blocked);\n  const items = pieces.map(p => nestItem(p, pitch, pad, cols, rows))\n    .filter(p => p.shapes.length && p.cells <= grid.free);\n  const initial = {\n    placements: [], free: grid.free, rush: 0, area: 0, cost: 0,\n    bottom: 0, right: 0, sumY: 0, sumX: 0\n  };\n  let best = initial;\n  const stats = { evaluated: 0, budget, exhausted: false, passes: 0, states: 0, strategy: 'empty' };\n  const bound = nestBound(items)(initial);\n  const advantage = b => b.rush - best.rush || b.count - best.placements.length || b.area - best.area;\n  const complete = () => advantage(bound) === 0;\n\n  function place(state, item, { placement, cost }, strategy) {\n    const { x, y, cw, ch } = placement;\n    const child = {\n      placements: [...state.placements, placement], free: state.free - item.cells,\n      rush: state.rush + Number(item.rush), area: state.area + item.area,\n      bottom: Math.max(state.bottom, y + ch), right: Math.max(state.right, x + cw),\n      sumY: state.sumY + y, sumX: state.sumX + x, cost: state.cost + cost\n    };\n    if (nestCompare(child, best) < 0) {\n      best = child;\n      stats.strategy = strategy;\n    }\n    return child;\n  }\n\n  function atLimit() {\n    if (stats.evaluated >= budget) stats.exhausted = true;\n    return stats.exhausted;\n  }\n\n  function candidates(state, item, limit, weight) {\n    const picks = [];\n    if (item.cells > state.free) return picks;\n    grid.load(state.placements);\n    stats.states++;\n    for (let y = 0; y < rows; y++) {\n      for (let x = 0; x < cols; x++) {\n        for (const { cw, ch, rotated } of item.shapes) {\n          const right = x + cw;\n          const bottom = y + ch;\n          if (right > cols || bottom > rows) continue;\n          if (atLimit()) return picks;\n          stats.evaluated++;\n          if (grid.occupied(x, y, right, bottom)) continue;\n          if (limit === Infinity) {\n            picks.push({ placement: { key: item.key, x, y, cw, ch, rotated }, cost: 0 });\n            continue;\n          }\n          // Each beam favors snug borders or compact stock use. Greedy passes\n          // return the very first legal anchor, unrotated at equal coordinates.\n          const cost = 4 * Math.max(0, bottom - state.bottom) + Math.max(0, right - state.right) +\n            2 * y + x - weight * grid.contact(x, y, right, bottom);\n          if (picks.length === limit && cost >= picks[limit - 1].cost) continue;\n          let i = picks.length;\n          while (i && cost < picks[i - 1].cost) i--;\n          picks.splice(i, 0, { placement: { key: item.key, x, y, cw, ch, rotated }, cost });\n          if (picks.length > limit) picks.pop();\n          if (limit === 1) return picks;\n        }\n      }\n    }\n    return picks;\n  }\n\n  function search(name, order, width, weight) {\n    stats.passes++;\n    let frontier = [initial];\n    for (let i = 0; i < order.length; i++) {\n      const item = order[i];\n      const next = [];\n      const estimate = nestBound(order.slice(i + 1));\n      for (const state of frontier) {\n        const picks = candidates(state, item, width === 1 ? 1 : 6, weight);\n        if (width > 1 || !picks.length) next.push(estimate(state));\n        for (const pick of picks) {\n          const child = place(state, item, pick, name);\n          if (complete()) return;\n          next.push(estimate(child));\n        }\n        if (stats.exhausted) return;\n      }\n      frontier = [];\n      const seen = new Set();\n      for (const candidate of next.sort(nestRank)) {\n        const { state } = candidate;\n        if (advantage(candidate) < 0) break;\n        // Identical reservations in a different order leave the same future.\n        const key = state.placements.map(p => [p.x, p.y, p.cw, p.ch].join(',')).sort().join('|');\n        if (seen.has(key)) continue;\n        seen.add(key);\n        frontier.push(state);\n        if (frontier.length === width) break;\n      }\n      if (!frontier.length) return;\n    }\n  }\n\n  // A small placement domain allows a last exact attempt. Enumerate each\n  // feasible orientation/anchor and a skip branch, pruning by the area\n  // relaxation. Both domain building and search debit the same budget.\n  // Any proof concerns the three job objectives, never the compactness tie.\n  function enumerate() {\n    stats.passes++;\n    const order = [];\n    for (const item of items) {\n      const slots = candidates(initial, item, Infinity, 0);\n      if (stats.exhausted) return false;\n      if (slots.length) order.push({ ...item, slots });\n    }\n    order.sort((a, b) => Number(b.rush) - Number(a.rush) || a.slots.length - b.slots.length);\n    const bounds = order.map((_, i) => nestBound(order.slice(i)));\n    function visit(i, state) {\n      if (i === order.length || advantage(bounds[i](state)) <= 0) return true;\n      const item = order[i];\n      stats.states++;\n      if (item.cells <= state.free) {\n        for (const slot of item.slots) {\n          if (atLimit()) return false;\n          stats.evaluated++;\n          const { x, y, cw, ch } = slot.placement;\n          if (state.placements.some(p => p.x < x + cw && x < p.x + p.cw &&\n              p.y < y + ch && y < p.y + p.ch)) continue;\n          const child = place(state, item, slot, 'enumerate');\n          if (complete()) return true;\n          if (!visit(i + 1, child)) return false;\n          if (complete()) return true;\n        }\n      }\n      return visit(i + 1, state);\n    }\n    return visit(0, initial);\n  }\n\n  const priority = (a, b) => Number(b.rush) - Number(a.rush);\n  const large = [...items].sort((a, b) => priority(a, b) || b.cells - a.cells || b.area - a.area);\n  const small = [...items].sort((a, b) => priority(a, b) || a.cells - b.cells || b.area - a.area);\n  const rigid = [...items].sort((a, b) => priority(a, b) || a.shapes.length - b.shapes.length ||\n    b.cells - a.cells || b.area - a.area);\n  for (const pass of [\n    ['large-first', large, 1, 0], ['small-first', small, 1, 0],\n    ['edge-fit', large, 8, 4], ['compact', rigid, 14, 1],\n    ['fill-gaps', small, 18, 6], ['wide', large, 36, 2]\n  ]) {\n    if (complete() || stats.exhausted) break;\n    search(...pass);\n  }\n  const domain = items.reduce((total, item) => item.shapes.reduce((n, { cw, ch }) =>\n    n + (cols + 1 - cw) * (rows + 1 - ch), total), 0);\n  const exact = !complete() && !stats.exhausted && domain <= 1024 && enumerate();\n  const proof = best.placements.length === pieces.length ? 'all-fit' :\n    complete() ? 'area-bound' : exact ? 'enumerated' : null;\n  const placed = new Set(best.placements.map(p => p.key));\n  return {\n    placements: best.placements, unplaced: pieces.map(p => p.key).filter(k => !placed.has(k)),\n    stats: { ...stats, rush: best.rush, area: best.area, proof }\n  };\n}\n\nreturn {plan};\n})();\n\nmodules['audit.mjs']=(()=>{\n/**\n * Acceptance gate for a single inspection snapshot. Trust the caller to supply\n * the original manifest and evidence, never the planner's derived geometry.\n * Only the fresh millimetre cuts returned here are suitable for export.\n */\nfunction audit(input, result) {\n  const reject = error => ({ ok: false, errors: [error], cuts: [], area: 0 });\n  const integer = (value, lo, hi) => Number.isInteger(value) && value >= lo && value <= hi;\n  const record = (value, keys) => value !== null && typeof value === 'object'\n    && !Array.isArray(value) && keys.every(key => Object.hasOwn(value, key));\n\n  if (!record(input, ['width', 'height', 'pitch', 'pad', 'cols', 'rows', 'pieces', 'blocked', 'clear'])) {\n    return reject('Missing sheet, inspection or order data.');\n  }\n  const { width, height, pitch, pad, cols, rows, pieces, blocked, clear } = input;\n  if (!integer(width, 50, 3000) || !integer(height, 50, 3000)\n      || !integer(pitch, 5, 100) || !integer(pad, 0, 10)\n      || !integer(cols, 4, 40) || !integer(rows, 4, 40)\n      || cols !== Math.floor(width / pitch) || rows !== Math.floor(height / pitch)) {\n    return reject('Sheet dimensions, grid or padding are invalid.');\n  }\n\n  // Unseen cells start at zero. Absence from the damage list is never proof.\n  const cellCount = cols * rows;\n  if (!Array.isArray(blocked) || !Array.isArray(clear) || blocked.length + clear.length > cellCount) {\n    return reject('Invalid inspection masks.');\n  }\n  const state = new Uint8Array(cellCount);\n  const CLEAR = 1, BLOCKED = 2, RESERVED = 3;\n  for (const [indices, flag] of [[blocked, BLOCKED], [clear, CLEAR]]) {\n    for (const cell of indices) {\n      if (!integer(cell, 0, cellCount - 1) || state[cell] !== 0) {\n        return reject('Inspection cells must be in bounds, unique and disjoint.');\n      }\n      state[cell] = flag;\n    }\n  }\n\n  if (!Array.isArray(pieces) || !integer(pieces.length, 1, 18)) {\n    return reject('Expected between 1 and 18 requested pieces.');\n  }\n  const remaining = new Map();\n  for (const piece of pieces) {\n    if (!record(piece, ['key', 'id', 'w', 'h', 'rotate', 'rush'])) {\n      return reject('Incomplete piece record.');\n    }\n    const { key, id, w, h, rotate, rush } = piece;\n    if (typeof id !== 'string' || id.length > 16 || !/^[A-Za-z][A-Za-z0-9_-]{0,15}$/.test(id)\n        || typeof key !== 'string' || key.length > 19 || !key.startsWith(id + '.')\n        || !/^(?:[1-9]|1[0-8])$/.test(key.slice(id.length + 1)) || remaining.has(key)) {\n      return reject('Invalid or duplicate piece identity.');\n    }\n    if (!integer(w, 1, 3000) || !integer(h, 1, 3000)\n        || typeof rotate !== 'boolean' || typeof rush !== 'boolean') {\n      return reject(`Invalid dimensions or options for ${key}.`);\n    }\n    remaining.set(key, piece);\n  }\n\n  if (!record(result, ['placements', 'unplaced']) || !Array.isArray(result.placements)\n      || !Array.isArray(result.unplaced) || result.placements.length + result.unplaced.length !== pieces.length) {\n    return reject('The plan must account for every requested piece.');\n  }\n  for (const key of result.unplaced) {\n    if (typeof key !== 'string' || key.length > 19 || !remaining.delete(key)) {\n      return reject('Unknown or repeated unplaced piece.');\n    }\n  }\n\n  const cuts = [];\n  let area = 0;\n  for (const placement of result.placements) {\n    if (!record(placement, ['key', 'x', 'y', 'cw', 'ch', 'rotated'])) {\n      return reject('Incomplete placement record.');\n    }\n    const { key, x, y, cw, ch, rotated } = placement;\n    if (typeof key !== 'string' || key.length > 19 || !remaining.has(key)) {\n      return reject('Unknown or repeated placement.');\n    }\n    const piece = remaining.get(key);\n    remaining.delete(key);\n    if (typeof rotated !== 'boolean' || (rotated && !piece.rotate)) {\n      return reject(`Invalid rotation for ${key}.`);\n    }\n    const w = rotated ? piece.h : piece.w;\n    const h = rotated ? piece.w : piece.h;\n    if (!integer(x, 0, cols - 1) || !integer(y, 0, rows - 1)\n        || cw !== Math.ceil((w + 2 * pad) / pitch) || ch !== Math.ceil((h + 2 * pad) / pitch)\n        || x + cw > cols || y + ch > rows) {\n      return reject(`Invalid footprint or out-of-bounds placement for ${key}.`);\n    }\n\n    // Check the whole reservation, including padding and rounded-up slack.\n    for (let row = y; row < y + ch; row++) {\n      for (let col = x; col < x + cw; col++) {\n        const cell = row * cols + col;\n        if (state[cell] === RESERVED) return reject(`${key} overlaps another reservation at cell ${cell}.`);\n        if (state[cell] === BLOCKED) return reject(`${key} touches blocked cell ${cell}.`);\n        if (state[cell] !== CLEAR) return reject(`${key} lacks inspection at cell ${cell}.`);\n        state[cell] = RESERVED;\n      }\n    }\n    cuts.push({ key, id: piece.id, x: x * pitch + pad, y: y * pitch + pad, w, h, rotated, rush: piece.rush });\n    area += w * h;\n  }\n  // Count equality plus deleting each identity exactly once proves completeness.\n  return { ok: true, errors: [], cuts, area };\n}\n\nreturn {audit};\n})();\n\nmodules['engine.mjs']=(()=>{\nconst { settings, cells }=modules['input.mjs'];\nconst { scout, examine, failsInspection }=modules['vision.mjs'];\nconst { plan }=modules['nest.mjs'];\nconst { audit }=modules['audit.mjs'];\n\nconst schema = 'scrapshift/1';\nconst policy = Object.freeze({targetedRounds: 3, anchorsPerPlan: 600000});\n\nfunction ascending(values) {\n  return [...values].sort((a,b) => a-b);\n}\n\nfunction footprint(placement, cols) {\n  const {x,y,cw,ch} = placement;\n  const result = [];\n  for (let row=y; row<y+ch; row++) {\n    for (let col=x; col<x+cw; col++) result.push(row*cols+col);\n  }\n  return result;\n}\n\nfunction decide(sheet, model, read, notify) {\n  const {width, height, pad, orders, manual, cols, rows} = sheet;\n  const config = {width, height, pad, orders, manual};\n  const total = cols*rows;\n  const blocked = new Set([...cells(model.coarse,total), ...manual]);\n  const clear = new Set(), faults = new Set(), rounds = [];\n  function inspect(request, observed) {\n    for (const cell of request) {\n      if (blocked.has(cell) || clear.has(cell)) continue;\n      const reading = read(cell);\n      if (reading?.cell !== cell || !Number.isInteger(reading.hits) || reading.hits < 0 ||\n          reading.hits > 1024 || !Number.isInteger(reading.largest) || reading.largest < 0 ||\n          reading.largest > reading.hits || (!!reading.hits !== !!reading.largest)) {\n        throw new Error('Inspection tool returned missing or invalid evidence. No layout released.');\n      }\n      observed.push({cell, hits:reading.hits, largest:reading.largest});\n      if (failsInspection(reading)) {\n        blocked.add(cell);\n        faults.add(cell);\n      } else clear.add(cell);\n    }\n  }\n\n  // Every veto adds at least one new exclusion. Limit repeat planning by\n  // switching once to a complete survey if three targeted proposals fail.\n  for (let i=0; i<=policy.targetedRounds; i++) {\n    const sweep = i===policy.targetedRounds;\n    const observed=[];\n    const previous = new Set(clear);\n    if (sweep) {\n      notify({stage:'sweep', number:i+1});\n      inspect(Array.from({length:total}, (_,k) => k), observed);\n    }\n    notify({stage:'plan', number:i+1, blocked:blocked.size});\n    const proposed = plan({...sheet, blocked:ascending(blocked)}, {budget:policy.anchorsPerPlan});\n    const footprints = proposed.placements.map(p => ({key:p.key, cells:footprint(p,cols)}));\n    const request = footprints.flatMap(p => p.cells);\n    const reused = request.filter(cell=>previous.has(cell)).length;\n    notify({stage:'inspect', number:i+1, reserved:request.length});\n    inspect(request, observed);\n    const conflicts = footprints.map(p => ({key:p.key, cells:p.cells.filter(c=>blocked.has(c))}))\n      .filter(p => p.cells.length);\n    rounds.push({\n      mode: sweep ? 'sweep' : 'targeted',\n      ...proposed, observed, reused, conflicts\n    });\n    if (conflicts.length) {\n      notify({stage:'veto', number:i+1, pieces:conflicts.length});\n      continue;\n    }\n    notify({stage:'audit', number:i+1});\n    const evidence = {blocked:ascending(blocked), clear:ascending(clear), faults:ascending(faults)};\n    const checked = audit({...sheet,...evidence},proposed);\n    if (!checked.ok) throw new Error('Layout withheld. ' + checked.errors[0]);\n    return {schema,config,model,rounds,evidence,cuts:checked.cuts,area:checked.area};\n  }\n  throw new Error('No consistent layout after the complete survey. Nothing released.');\n}\n\nfunction run(config, pixels, notify=()=>{}) {\n  const sheet=settings(config);\n  notify({stage:'scan'});\n  const model=scout(sheet,pixels);\n  return decide(sheet,model,cell=>examine(sheet,pixels,model,cell),notify);\n}\n\n// Reconstruct decisions from recorded sensor outputs. No image is inferred\n// from a digest. A real photograph is deliberately absent from the receipt.\nfunction replayEvidence(report) {\n  if (report?.schema !== schema || !Array.isArray(report.rounds) ||\n      !report.rounds.length || report.rounds.length > policy.targetedRounds+1) {\n    throw new Error('Unrecognized receipt or invalid number of rounds.');\n  }\n  const sheet=settings(report.config);\n  const size=sheet.cols*sheet.rows;\n  const model=report.model;\n  if (!Array.isArray(model?.background) || model.background.length !== 3 ||\n      !model.background.every(c=>Number.isInteger(c) && c>=0 && c<=255) ||\n      !Number.isInteger(model.dispersion) || model.dispersion<0 || model.dispersion>16 ||\n      model.cutoff !== Math.max(28,4*model.dispersion+6) || model.coarseSamples!==64 ||\n      model.coarseMinimum!==12 || model.minGroup!==7 || model.minHits!==32) {\n    throw new Error('Invalid scout model in receipt.');\n  }\n  const observed = new Map();\n  for (const round of report.rounds) {\n    if (!Array.isArray(round.observed) || round.observed.length>size) throw new Error('Invalid inspection list.');\n    for (const reading of round.observed) {\n      if (observed.has(reading?.cell)) throw new Error('Inspection repeated in receipt.');\n      observed.set(reading?.cell,reading);\n    }\n  }\n  const repeat=decide(sheet,model,cell=>observed.get(cell),()=>{});\n  if (JSON.stringify(repeat) !== JSON.stringify(report)) throw new Error('Replay disagrees with recorded decisions.');\n  return repeat;\n}\n\n// Main-thread release gate. Derive evidence again from the caller's own\n// image copy and settings, with no reliance on worker-reported cut sizes.\nfunction verifyResult(config, pixels, report) {\n  const sheet=settings(config), {width,height,pad,orders,manual}=sheet;\n  const equal=(left,right)=>JSON.stringify(left)===JSON.stringify(right);\n  const model=scout(sheet,pixels);\n  if (report?.schema!==schema || !equal({width,height,pad,orders,manual},report.config) ||\n      !equal(model, report.model) || !Array.isArray(report.rounds) || !report.rounds.length ||\n      report.rounds.length>policy.targetedRounds+1) throw new Error('Stale settings or incompatible inspection.');\n  const blocked=new Set([...model.coarse,...manual]), clear=new Set(), faults=new Set();\n  for (const round of report.rounds) {\n    if (!Array.isArray(round.observed) || round.observed.length > sheet.rows*sheet.cols) {\n      throw new Error('Invalid inspection count.');\n    }\n    for (const reading of round.observed) {\n      const [cell]=cells([reading?.cell],sheet.cols*sheet.rows);\n      if (blocked.has(cell) || clear.has(cell) || !equal(examine(sheet,pixels,model,cell),reading)) {\n        throw new Error('Inspection evidence does not match these pixels.');\n      }\n      if (failsInspection(reading)) {\n        blocked.add(cell);\n        faults.add(cell);\n      } else clear.add(cell);\n    }\n  }\n  const evidence={blocked:ascending(blocked),clear:ascending(clear),faults:ascending(faults)};\n  const checked=audit({...sheet,...evidence},report.rounds.at(-1));\n  if (!checked.ok || !equal(checked.cuts,report.cuts) || checked.area!==report.area ||\n      !equal(evidence,report.evidence)) throw new Error('Independent check failed. No layout released.');\n  return checked;\n}\n\nreturn {schema,policy,run,replayEvidence,verifyResult};\n})();\n\nmodules['worker.mjs']=(()=>{\nconst { run }=modules['engine.mjs'];\n\nself.onmessage = ({data}) => {\n  try {\n    const report=run(data.config,data.pixels,progress=>self.postMessage({progress}));\n    self.postMessage({report});\n  } catch (err) {\n    self.postMessage({error:err.message || 'Planning stopped.'});\n  }\n};\n\nreturn {};\n})();\n";
+const modules = Object.create(null);
+
+modules['samples.mjs']=(()=>{
+// Original procedural test sheets. Geometry is in normalized image coordinates.
+// Only pixels cross the boundary into the inspection algorithm.
+const samples = [
+  {
+    id: 'cobalt', name: 'Cobalt blue', color: '#2045ce',
+    width: 600, height: 400, pad: 5,
+    orders: [
+      {id:'Fascia', w:230, h:150, qty:1, rotate:true, rush:true},
+      {id:'Window', w:170, h:130, qty:2, rotate:true, rush:false},
+      {id:'Panel', w:150, h:110, qty:2, rotate:true, rush:false},
+      {id:'Decal', w:130, h:90, qty:3, rotate:true, rush:false}
+    ]
+  },
+  {
+    id: 'citrus', name: 'Citrus yellow', color: '#edc13f',
+    width: 560, height: 360, pad: 5,
+    orders: [
+      {id:'Banner', w:270, h:130, qty:2, rotate:false, rush:true},
+      {id:'Square', w:150, h:150, qty:1, rotate:false, rush:false},
+      {id:'Number', w:90, h:130, qty:3, rotate:true, rush:false},
+      {id:'Label', w:110, h:50, qty:3, rotate:true, rush:false}
+    ]
+  },
+  {
+    id:'jade', name:'Jade green', color:'#09796b',
+    width:500, height:400, pad:5,
+    orders:[
+      {id:'Door', w:170, h:110, qty:2, rotate:false, rush:true},
+      {id:'Strip', w:70, h:230, qty:2, rotate:true, rush:false},
+      {id:'Logo', w:110, h:110, qty:2, rotate:false, rush:false}
+    ]
+  }
+];
+
+function generator(seed) {
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+}
+
+function renderSample(id, width, height) {
+  const sheet = samples.find(s => s.id === id);
+  if (!sheet) throw new Error('Unknown sample.');
+  const seed = samples.indexOf(sheet) + 27;
+  const rand = generator(seed), data = new Uint8ClampedArray(width * height * 4);
+  const base = [1,3,5].map(start => parseInt(sheet.color.slice(start,start + 2), 16));
+  const texture = Array.from({length: 128 * 128}, () => rand() - .5);
+  const tex = (x, y) => texture[((y & 127) << 7) + (x & 127)];
+  function noise(x, y) {
+    const i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j;
+    return (1-b)*((1-a)*tex(i,j) + a*tex(i+1,j)) + b*((1-a)*tex(i,j+1) + a*tex(i+1,j+1));
+  }
+  function mix(x, y, rgb, opacity) {
+    if (x < 0 || x >= width || y < 0 || y >= height) return;
+    const i = 4*(y*width+x);
+    for (let c=0;c<3;c++) data[i+c] += (rgb[c]-data[i+c])*opacity;
+  }
+  for (let y=0; y<height; y++) {
+    for (let x=0; x<width; x++) {
+      const i = 4*(y*width+x), u=x/width, v=y/height;
+      const tone = (1-u-v)*8 + noise(u*7,v*4)*7 + noise(u*14,v*90)*4
+        + (rand()-.5)*9 + (rand()-.5)*4 + 5*Math.cos(9*u+5*v);
+      for (let c=0;c<3;c++) data[i+c] = base[c] + tone;
+      data[i+3] = 255;
+    }
+  }
+  const liner = [243,239,219], shade = [12,27,49];
+  function tear(cx,cy,rx,ry,angle) {
+    const r = Math.max(rx,ry)*1.55, cos=Math.cos(angle), sin=Math.sin(angle);
+    for (let y=Math.floor((cy-r)*height);y<(cy+r)*height;y++) {
+      for (let x=Math.floor((cx-r)*width);x<(cx+r)*width;x++) {
+        const u = x/width - cx, v = y/height - cy;
+        const a=(u*cos-v*sin)/rx, b=(v*cos+u*sin)/ry;
+        const d=Math.sqrt(a*a+b*b)+.39*noise(a*2,b*2)+.14*noise(x*.29,y*.25)+.09*(rand()-.5);
+        if (d < .86) mix(x,y,liner,.82+rand()*.18);
+        else if (d < 1) mix(x,y, b < 0 ? shade : liner,.42+rand()*.4);
+        else if (d < 1.13) mix(x,y, shade,(1.13-d)*1.8);
+      }
+    }
+  }
+  function score(x0,y0,x1,y1,r=1) {
+    const n = Math.ceil(Math.max(Math.abs(x1-x0)*width,Math.abs(y1-y0)*height));
+    for(let k=0;k<n;k++) {
+      const t=k/n, u=x0+(x1-x0)*t, v=y0+(y1-y0)*t;
+      const x = Math.round(u * width + noise(t*6,2)*1.3);
+      const y = Math.round(v * height + noise(t*6,3)*1.7);
+      const a=.24+.46*Math.sin(t*Math.PI)+rand()*.16;
+      mix(x,y+1,shade,a*.58);
+      mix(x,y,liner,a);
+      if (r>1) mix(x+1,y,liner,a*.65);
+    }
+  }
+  if (id==='cobalt') {
+    tear(.67,.21,.052,.065,.55);
+    tear(.73,.175,.017,.024,-.2);
+    tear(.13,.865,.082,.048,-.58);
+    tear(.095,.83,.043,.028,.56);
+    tear(.93,.64,.03,.1,.2);
+    score(.246,.515,.43,.375,2);
+    score(.262,.516,.341,.456);
+    score(.367,.421,.402,.395);
+  } else if (id==='citrus') {
+    tear(.52,.58,.08,.11,-.8);
+    tear(.218,.25,.033,.064,.2);
+    tear(.275,.225,.012,.034,.24);
+    tear(.902,.205,.068,.102,.2);
+    tear(.11,.87,.044,.064,.57);
+    score(.68,.798,.92,.656,2);
+    score(.725,.776,.82,.722);
+    score(.36,.3,.48,.57);
+  } else {
+    tear(.08,.105,.14,.081,-.66);
+    tear(.075,.187,.074,.029,-.4);
+    tear(.63,.835,.048,.08,.86);
+  }
+  return data;
+}
+
+return {samples,renderSample};
+})();
+
+modules['input.mjs']=(()=>{
+// The same contract is used by the UI, worker and replay tool.
+const limits = Object.freeze({
+  pieces: 18, maxEdge: 3000, maxGrid: 40, tilePx: 32,
+  csvBytes: 8192, fileBytes: 12 * 1024 * 1024, pixels: 24000000
+});
+const csvHeader = 'id,width_mm,height_mm,qty,rotate,rush';
+
+function integer(n, min, max, label) {
+  if (!Number.isInteger(n) || n < min || n > max) {
+    throw new Error(`${label} must be a whole number from ${min} to ${max}.`);
+  }
+  return n;
+}
+
+function stock(width, height, pad) {
+  integer(width, 50, limits.maxEdge, 'Sheet width');
+  integer(height, 50, limits.maxEdge, 'Sheet height');
+  integer(pad, 0, 10, 'Edge allowance');
+  // Leave incomplete right and bottom tiles out of the search domain.
+  const pitch = [5, 10, 20, 25, 40, 50, 75, 100]
+    .find(p => Math.max(width, height) <= p * limits.maxGrid);
+  const cols = Math.floor(width / pitch), rows = Math.floor(height / pitch);
+  if (Math.min(cols, rows) < 4) {
+    throw new Error('Use a wider remnant. Both sides must span at least four grid cells.');
+  }
+  const pxWidth = Math.ceil(width * limits.tilePx / pitch);
+  const pxHeight = Math.ceil(height * limits.tilePx / pitch);
+  return {width, height, pad, pitch, cols, rows, pxWidth, pxHeight};
+}
+
+function orderBook(orders) {
+  if (!Array.isArray(orders) || !orders.length || orders.length > limits.pieces) {
+    throw new Error(`Enter between 1 and ${limits.pieces} cut lines.`);
+  }
+  const ids = new Set(), pieces = [];
+  const clean = orders.map((order, i) => {
+    const {id, w, h, qty, rotate, rush} = order || {};
+    const label = 'Line ' + (i + 1);
+    if (typeof id !== 'string' || !/^[A-Za-z][A-Za-z0-9_-]{0,15}$/.test(id)) {
+      throw new Error(label + ' needs a short ID. Start with a letter, then use up to 15 letters, digits, dashes or underscores.');
+    }
+    if (ids.has(id.toLowerCase())) throw new Error('Use a unique ID for ' + id + '.');
+    ids.add(id.toLowerCase());
+    integer(w, 1, limits.maxEdge, id + ' width');
+    integer(h, 1, limits.maxEdge, id + ' height');
+    integer(qty, 1, limits.pieces, id + ' quantity');
+    if (typeof rotate !== 'boolean' || typeof rush !== 'boolean') {
+      throw new Error('Specify rotate and rush for ' + id + '.');
+    }
+    if (pieces.length + qty > limits.pieces) {
+      throw new Error(`Plan up to ${limits.pieces} individual pieces at a time. Reduce a quantity or split this order.`);
+    }
+    for (let n = 1; n <= qty; n++) pieces.push({key: id + '.' + n, id, w, h, rotate, rush});
+    return {id, w, h, qty, rotate, rush};
+  });
+  return {orders: clean, pieces};
+}
+
+function cells(values, size) {
+  if (!Array.isArray(values) || values.length > size || new Set(values).size !== values.length) {
+    throw new Error('Invalid or duplicate cell marks.');
+  }
+  return values.map(v => integer(v, 0, size - 1, 'Cell number')).sort((a, b) => a - b);
+}
+
+function settings(config) {
+  if (!config || typeof config !== 'object') throw new Error('Missing sheet and orders.');
+  const sheet = stock(config.width, config.height, config.pad);
+  const manual = cells(config.manual ?? [], sheet.cols * sheet.rows);
+  return {...sheet, ...orderBook(config.orders), manual};
+}
+
+function parseOrders(text) {
+  if (typeof text !== 'string' || text.length > limits.csvBytes) throw new Error('Use a CSV under 8 KB.');
+  const lines = text.trim().replace(/^\uFEFF/, '').split(/\r\n?|\n/);
+  if (lines.shift()?.trim().toLowerCase() !== csvHeader) {
+    throw new Error('Use the CSV header ' + csvHeader + '.');
+  }
+  const rows = lines.map((line, i) => {
+    const fields = line.split(',').map(v => v.trim());
+    if (fields.length !== 6 || !fields.slice(1,4).every(v => /^\d{1,4}$/.test(v)) ||
+        !fields.slice(4).every(v => /^[01]$/.test(v))) {
+      throw new Error(`CSV row ${i + 2} needs an ID, three integers and two flags (0 or 1).`);
+    }
+    const [id, w, h, qty, rotate, rush] = fields;
+    return {id, w: +w, h: +h, qty: +qty, rotate: rotate === '1', rush: rush === '1'};
+  });
+  return orderBook(rows).orders;
+}
+
+function writeOrders(orders) {
+  return [csvHeader, ...orderBook(orders).orders.map(o =>
+    [o.id, o.w, o.h, o.qty, +o.rotate, +o.rush].join(','))].join('\r\n') + '\r\n';
+}
+
+// Preflight container dimensions before asking the browser to decompress a file.
+// The platform decoder remains authoritative. No SVG, animated PNG or external references.
+function imageHeader(bytes) {
+  if (!(bytes instanceof Uint8Array) || bytes.length < 24 || bytes.length > limits.fileBytes) {
+    throw new Error('Choose a valid JPG or PNG under 12 MB.');
+  }
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let width = 0, height = 0, type;
+  if (view.getUint32(0) === 0x89504e47 && view.getUint32(4) === 0x0d0a1a0a &&
+      view.getUint32(8) === 13 && view.getUint32(12) === 0x49484452) {
+    width = view.getUint32(16);
+    height = view.getUint32(20);
+    type = 'image/png';
+    for (let i = 8; i + 12 <= bytes.length;) {
+      const tag = view.getUint32(i + 4);
+      if (tag === 0x6163544c) throw new Error('Use a still PNG or JPEG.');
+      if (tag === 0x49444154) break;
+      i += view.getUint32(i) + 12;
+    }
+  } else if (view.getUint16(0) === 0xffd8) {
+    type = 'image/jpeg';
+    let i = 2;
+    while (i + 8 < bytes.length && bytes[i] === 255) {
+      while (i < bytes.length && bytes[i] === 255) i++;
+      if (i + 7 >= bytes.length) break;
+      const marker = bytes[i++], length = view.getUint16(i);
+      if (length < 2 || i + length > bytes.length || marker === 0xda || marker === 0xd9) break;
+      if ((marker === 0xc0 || marker === 0xc1 || marker === 0xc2) && length >= 8) {
+        height = view.getUint16(i + 3);
+        width = view.getUint16(i + 5);
+        break;
+      }
+      i += length;
+    }
+  }
+  if (!width || !height) throw new Error('Choose a still RGB JPEG or PNG, cropped to the sheet.');
+  if (width * height > limits.pixels || Math.max(width, height) > 12000) {
+    throw new Error('Resize the image to at most 24 megapixels and 12,000 pixels per side.');
+  }
+  if (Math.min(width, height) < 96) throw new Error('Use an image with at least 96 pixels per side.');
+  return {width, height, type};
+}
+
+function checkScale(width, height, sheet) {
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 96 || height < 96 ||
+      width * height > limits.pixels) throw new Error('Check the resolution of your photo.');
+  if (Math.abs(width * sheet.height - height * sheet.width) * 50 > height * sheet.width) {
+    throw new Error('Photo proportions do not match the sheet. Crop to its edges or correct the dimensions (2% tolerance).');
+  }
+  if (Math.min(width / sheet.cols, height / sheet.rows) < 8) {
+    throw new Error('Use a sharper photo with at least 8 pixels per grid cell.');
+  }
+}
+
+return {limits,csvHeader,stock,orderBook,cells,settings,parseOrders,writeOrders,imageHeader,checkScale};
+})();
+
+modules['vision.mjs']=(()=>{
+const { limits }=modules['input.mjs'];
+
+// Two resolutions are deliberate. The scout is cheap and finds broad tears.
+// The verifier examines connected details only under proposed footprints.
+const side = limits.tilePx, area = side * side;
+const coarseSamples = 64, coarseMinimum = 12;
+const minGroup = 7, minHits = 32;
+
+function median(hist, n) {
+  let count = 0;
+  for (let i=0; i<hist.length; i++) {
+    count += hist[i];
+    if (count * 2 >= n) return i;
+  }
+  return 0;
+}
+
+function offset(sheet, cell) {
+  return ((cell % sheet.cols) * side + Math.floor(cell / sheet.cols) * sheet.pxWidth * side) * 4;
+}
+
+function residual(rgba, i, rgb) {
+  return Math.max(Math.abs(rgba[i]-rgb[0]), Math.abs(rgba[i+1]-rgb[1]), Math.abs(rgba[i+2]-rgb[2]));
+}
+
+function scout(sheet, pixels) {
+  if (!(pixels instanceof Uint8ClampedArray) || pixels.length !== sheet.pxWidth * sheet.pxHeight * 4) {
+    throw new Error('This scan has the wrong dimensions. Choose it again.');
+  }
+  for (let i=3; i<pixels.length; i+=4) {
+    if (pixels[i] !== 255) throw new Error('Choose a photo without transparency.');
+  }
+  const count = sheet.cols*sheet.rows, total = count*coarseSamples;
+  const channels = Array.from({length:3},() => new Uint32Array(256));
+  const points = new Uint32Array(total);
+  let k=0;
+  for (let cell=0;cell<count;cell++) {
+    const start = offset(sheet,cell);
+    for (let y=2; y<side; y+=4) {
+      for (let x=2; x<side; x+=4) {
+        const i = start + 4*(x+y*sheet.pxWidth);
+        points[k++]=i;
+        for (let c=0;c<3;c++) channels[c][pixels[i+c]]++;
+      }
+    }
+  }
+  const background = channels.map(hist => median(hist,total));
+  const distances = new Uint32Array(256);
+  for (const i of points) distances[residual(pixels,i,background)]++;
+  const dispersion = median(distances,total);
+  const cutoff = Math.max(28, 4*dispersion + 6);
+  const coarse = [];
+  let anomalous = 0;
+  for (let cell=0;cell<count;cell++) {
+    let hits=0;
+    for (let j=0; j<coarseSamples; j++) {
+      if (residual(pixels,points[cell*coarseSamples+j],background) >= cutoff) hits++;
+    }
+    if (hits >= coarseMinimum) coarse.push(cell);
+    anomalous += hits;
+  }
+  if (dispersion > 16 || anomalous > .35 * total) {
+    throw new Error('The scan is too uneven for this model. Use plain, single-color vinyl with flat lighting and no surrounding table.');
+  }
+  return {background, dispersion, cutoff, coarse, coarseSamples, coarseMinimum, minGroup, minHits};
+}
+
+// 8-connected flood fill. A connected line has stronger evidence than
+// scattered sensor noise of equal area. The decision is a rule, not a probability.
+function examine(sheet, pixels, model, cell) {
+  const start=offset(sheet,cell), span=side+2;
+  const mask = new Uint8Array(span*span);
+  let hits=0;
+  for (let y=0; y<side; y++) {
+    let i = start + y*sheet.pxWidth*4;
+    for (let x=0;x<side; x++,i+=4) {
+      if (residual(pixels,i,model.background) >= model.cutoff) {
+        mask[(y+1)*span+x+1]=1;
+        hits++;
+      }
+    }
+  }
+  let largest=0;
+  if (hits) {
+    const stack=new Uint16Array(area);
+    const offsets=[-span-1,-span,1-span,-1,1,span-1,span,span+1];
+    for (let i=span+1;i<mask.length-span;i++) {
+      if (!mask[i]) continue;
+      mask[i]=0;
+      stack[0]=i;
+      let tail=1;
+      for (let j=0;j<tail;j++) {
+        const pos=stack[j];
+        for (const d of offsets) {
+          const next=pos+d;
+          if (mask[next]) {
+            mask[next]=0;
+            stack[tail++]=next;
+          }
+        }
+      }
+      largest=Math.max(largest,tail);
+    }
+  }
+  return {cell, hits, largest};
+}
+
+function failsInspection(check) {
+  return check.hits >= minHits || check.largest >= minGroup;
+}
+
+return {scout,examine,failsInspection};
+})();
+
+modules['nest.mjs']=(()=>{
+// Anytime rectangular nesting. A top-left scan seeds a feasible incumbent.
+// Bounded beams then vary piece order, keep several competing positions
+// and can deliberately defer a piece.
+// Only complete placements enter the incumbent, even on a mid-scan budget cut.
+
+function nestItem(piece, pitch, pad, cols, rows) {
+  const { key, w, h, rotate, rush } = piece;
+  if (typeof key !== 'string' || !key || typeof rotate !== 'boolean' ||
+      typeof rush !== 'boolean' || !Number.isSafeInteger(w) || w < 1 ||
+      !Number.isSafeInteger(h) || h < 1 || !Number.isSafeInteger(w * h * 18)) {
+    throw new TypeError('Each blank needs a key, positive integer sizes and boolean options.');
+  }
+  const cw = Math.ceil((w + 2 * pad) / pitch);
+  const ch = Math.ceil((h + 2 * pad) / pitch);
+  const shapes = [{ cw, ch, rotated: false }];
+  if (rotate && cw !== ch) shapes.push({ cw: ch, ch: cw, rotated: true });
+  return {
+    key, rush, area: w * h, cells: cw * ch,
+    shapes: shapes.filter(s => s.cw <= cols && s.ch <= rows)
+  };
+}
+
+// Relax the geometry to free area. Cheapest reservations give an upper bound
+// on rush count and then total count. Largest nominal areas bound the tie-break.
+// The bounds rank partial paths and prune only strictly dominated outcomes.
+function nestBound(items) {
+  const groups = [true, false].map(rush => {
+    const group = items.filter(p => p.rush === rush);
+    const costs = group.map(p => p.cells).sort((a, b) => a - b);
+    const areas = group.map(p => p.area).sort((a, b) => b - a);
+    return { urgent: rush, costs, areas };
+  });
+  return state => {
+    let free = state.free;
+    let count = state.placements.length;
+    let rush = state.rush;
+    let area = state.area;
+    for (const { urgent, costs, areas } of groups) {
+      for (let i = 0; i < costs.length && free >= costs[i]; i++) {
+        free -= costs[i];
+        count++;
+        area += areas[i];
+        if (urgent) rush++;
+      }
+    }
+    return { state, rush, count, area };
+  };
+}
+
+function nestCompare(a, b) {
+  return b.rush - a.rush || b.placements.length - a.placements.length ||
+    b.area - a.area || a.bottom - b.bottom || a.right - b.right ||
+    a.sumY - b.sumY || a.sumX - b.sumX;
+}
+
+function nestRank(a, b) {
+  return b.rush - a.rush || b.count - a.count || b.area - a.area ||
+    b.state.rush - a.state.rush || b.state.placements.length - a.state.placements.length ||
+    b.state.area - a.state.area || a.state.cost - b.state.cost;
+}
+
+// A reusable summed-area table makes both collision and edge contact queries
+// constant time. The 40 x 40 maximum keeps each prefix sum within Uint16.
+function nestGrid(cols, rows, blocked) {
+  const stride = cols + 1;
+  const base = new Uint8Array(cols * rows);
+  for (const i of blocked) {
+    if (!Number.isInteger(i) || i < 0 || i >= base.length) {
+      throw new RangeError('A blocked cell lies outside this sheet.');
+    }
+    base[i] = 1;
+  }
+  const cells = new Uint8Array(base.length);
+  const table = new Uint16Array(stride * (rows + 1));
+  function load(placements) {
+    cells.set(base);
+    for (const { x, y, cw, ch } of placements) {
+      for (let r = y; r < y + ch; r++) {
+        cells.fill(1, r * cols + x, r * cols + x + cw);
+      }
+    }
+    for (let y = 0; y < rows; y++) {
+      let sum = 0;
+      for (let x = 0; x < cols; x++) {
+        sum += cells[y * cols + x];
+        const i = y * stride + x + 1;
+        table[i + stride] = sum + table[i];
+      }
+    }
+  }
+  function occupied(x, y, right, bottom) {
+    return table[bottom * stride + right] - table[y * stride + right] -
+      table[bottom * stride + x] + table[y * stride + x];
+  }
+  function contact(x, y, right, bottom) {
+    return (x === 0 ? bottom - y : occupied(x - 1, y, x, bottom)) +
+      (y === 0 ? right - x : occupied(x, y - 1, right, y)) +
+      (right === cols ? bottom - y : occupied(right, y, right + 1, bottom)) +
+      (bottom === rows ? right - x : occupied(x, bottom, right, bottom + 1));
+  }
+  return { load, occupied, contact, free: base.reduce((n, cell) => n - cell, base.length) };
+}
+
+function plan({ cols, rows, pitch, pad, pieces, blocked = [] }, { budget = 600000 } = {}) {
+  if (![cols, rows].every(n => Number.isInteger(n) && n >= 1 && n <= 40) ||
+      !Number.isSafeInteger(pitch) || pitch < 1 || !Number.isInteger(pad) || pad < 0 || pad > 10 ||
+      !Number.isSafeInteger(budget) || budget < 0 || !Array.isArray(pieces) ||
+      pieces.length > 18 || new Set(pieces.map(p => p.key)).size !== pieces.length) {
+    throw new RangeError('Invalid nesting grid, budget or blank list.');
+  }
+  const grid = nestGrid(cols, rows, blocked);
+  const items = pieces.map(p => nestItem(p, pitch, pad, cols, rows))
+    .filter(p => p.shapes.length && p.cells <= grid.free);
+  const initial = {
+    placements: [], free: grid.free, rush: 0, area: 0, cost: 0,
+    bottom: 0, right: 0, sumY: 0, sumX: 0
+  };
+  let best = initial;
+  const stats = { evaluated: 0, budget, exhausted: false, passes: 0, states: 0, strategy: 'empty' };
+  const bound = nestBound(items)(initial);
+  const advantage = b => b.rush - best.rush || b.count - best.placements.length || b.area - best.area;
+  const complete = () => advantage(bound) === 0;
+
+  function place(state, item, { placement, cost }, strategy) {
+    const { x, y, cw, ch } = placement;
+    const child = {
+      placements: [...state.placements, placement], free: state.free - item.cells,
+      rush: state.rush + Number(item.rush), area: state.area + item.area,
+      bottom: Math.max(state.bottom, y + ch), right: Math.max(state.right, x + cw),
+      sumY: state.sumY + y, sumX: state.sumX + x, cost: state.cost + cost
+    };
+    if (nestCompare(child, best) < 0) {
+      best = child;
+      stats.strategy = strategy;
+    }
+    return child;
+  }
+
+  function atLimit() {
+    if (stats.evaluated >= budget) stats.exhausted = true;
+    return stats.exhausted;
+  }
+
+  function candidates(state, item, limit, weight) {
+    const picks = [];
+    if (item.cells > state.free) return picks;
+    grid.load(state.placements);
+    stats.states++;
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        for (const { cw, ch, rotated } of item.shapes) {
+          const right = x + cw;
+          const bottom = y + ch;
+          if (right > cols || bottom > rows) continue;
+          if (atLimit()) return picks;
+          stats.evaluated++;
+          if (grid.occupied(x, y, right, bottom)) continue;
+          if (limit === Infinity) {
+            picks.push({ placement: { key: item.key, x, y, cw, ch, rotated }, cost: 0 });
+            continue;
+          }
+          // Each beam favors snug borders or compact stock use. Greedy passes
+          // return the very first legal anchor, unrotated at equal coordinates.
+          const cost = 4 * Math.max(0, bottom - state.bottom) + Math.max(0, right - state.right) +
+            2 * y + x - weight * grid.contact(x, y, right, bottom);
+          if (picks.length === limit && cost >= picks[limit - 1].cost) continue;
+          let i = picks.length;
+          while (i && cost < picks[i - 1].cost) i--;
+          picks.splice(i, 0, { placement: { key: item.key, x, y, cw, ch, rotated }, cost });
+          if (picks.length > limit) picks.pop();
+          if (limit === 1) return picks;
+        }
+      }
+    }
+    return picks;
+  }
+
+  function search(name, order, width, weight) {
+    stats.passes++;
+    let frontier = [initial];
+    for (let i = 0; i < order.length; i++) {
+      const item = order[i];
+      const next = [];
+      const estimate = nestBound(order.slice(i + 1));
+      for (const state of frontier) {
+        const picks = candidates(state, item, width === 1 ? 1 : 6, weight);
+        if (width > 1 || !picks.length) next.push(estimate(state));
+        for (const pick of picks) {
+          const child = place(state, item, pick, name);
+          if (complete()) return;
+          next.push(estimate(child));
+        }
+        if (stats.exhausted) return;
+      }
+      frontier = [];
+      const seen = new Set();
+      for (const candidate of next.sort(nestRank)) {
+        const { state } = candidate;
+        if (advantage(candidate) < 0) break;
+        // Identical reservations in a different order leave the same future.
+        const key = state.placements.map(p => [p.x, p.y, p.cw, p.ch].join(',')).sort().join('|');
+        if (seen.has(key)) continue;
+        seen.add(key);
+        frontier.push(state);
+        if (frontier.length === width) break;
+      }
+      if (!frontier.length) return;
+    }
+  }
+
+  // A small placement domain allows a last exact attempt. Enumerate each
+  // feasible orientation/anchor and a skip branch, pruning by the area
+  // relaxation. Both domain building and search debit the same budget.
+  // Any proof concerns the three job objectives, never the compactness tie.
+  function enumerate() {
+    stats.passes++;
+    const order = [];
+    for (const item of items) {
+      const slots = candidates(initial, item, Infinity, 0);
+      if (stats.exhausted) return false;
+      if (slots.length) order.push({ ...item, slots });
+    }
+    order.sort((a, b) => Number(b.rush) - Number(a.rush) || a.slots.length - b.slots.length);
+    const bounds = order.map((_, i) => nestBound(order.slice(i)));
+    function visit(i, state) {
+      if (i === order.length || advantage(bounds[i](state)) <= 0) return true;
+      const item = order[i];
+      stats.states++;
+      if (item.cells <= state.free) {
+        for (const slot of item.slots) {
+          if (atLimit()) return false;
+          stats.evaluated++;
+          const { x, y, cw, ch } = slot.placement;
+          if (state.placements.some(p => p.x < x + cw && x < p.x + p.cw &&
+              p.y < y + ch && y < p.y + p.ch)) continue;
+          const child = place(state, item, slot, 'enumerate');
+          if (complete()) return true;
+          if (!visit(i + 1, child)) return false;
+          if (complete()) return true;
+        }
+      }
+      return visit(i + 1, state);
+    }
+    return visit(0, initial);
+  }
+
+  const priority = (a, b) => Number(b.rush) - Number(a.rush);
+  const large = [...items].sort((a, b) => priority(a, b) || b.cells - a.cells || b.area - a.area);
+  const small = [...items].sort((a, b) => priority(a, b) || a.cells - b.cells || b.area - a.area);
+  const rigid = [...items].sort((a, b) => priority(a, b) || a.shapes.length - b.shapes.length ||
+    b.cells - a.cells || b.area - a.area);
+  for (const pass of [
+    ['large-first', large, 1, 0], ['small-first', small, 1, 0],
+    ['edge-fit', large, 8, 4], ['compact', rigid, 14, 1],
+    ['fill-gaps', small, 18, 6], ['wide', large, 36, 2]
+  ]) {
+    if (complete() || stats.exhausted) break;
+    search(...pass);
+  }
+  const domain = items.reduce((total, item) => item.shapes.reduce((n, { cw, ch }) =>
+    n + (cols + 1 - cw) * (rows + 1 - ch), total), 0);
+  const exact = !complete() && !stats.exhausted && domain <= 1024 && enumerate();
+  const proof = best.placements.length === pieces.length ? 'all-fit' :
+    complete() ? 'area-bound' : exact ? 'enumerated' : null;
+  const placed = new Set(best.placements.map(p => p.key));
+  return {
+    placements: best.placements, unplaced: pieces.map(p => p.key).filter(k => !placed.has(k)),
+    stats: { ...stats, rush: best.rush, area: best.area, proof }
+  };
+}
+
+return {plan};
+})();
+
+modules['audit.mjs']=(()=>{
+/**
+ * Acceptance gate for a single inspection snapshot. Trust the caller to supply
+ * the original manifest and evidence, never the planner's derived geometry.
+ * Only the fresh millimetre cuts returned here are suitable for export.
+ */
+function audit(input, result) {
+  const reject = error => ({ ok: false, errors: [error], cuts: [], area: 0 });
+  const integer = (value, lo, hi) => Number.isInteger(value) && value >= lo && value <= hi;
+  const record = (value, keys) => value !== null && typeof value === 'object'
+    && !Array.isArray(value) && keys.every(key => Object.hasOwn(value, key));
+
+  if (!record(input, ['width', 'height', 'pitch', 'pad', 'cols', 'rows', 'pieces', 'blocked', 'clear'])) {
+    return reject('Missing sheet, inspection or order data.');
+  }
+  const { width, height, pitch, pad, cols, rows, pieces, blocked, clear } = input;
+  if (!integer(width, 50, 3000) || !integer(height, 50, 3000)
+      || !integer(pitch, 5, 100) || !integer(pad, 0, 10)
+      || !integer(cols, 4, 40) || !integer(rows, 4, 40)
+      || cols !== Math.floor(width / pitch) || rows !== Math.floor(height / pitch)) {
+    return reject('Sheet dimensions, grid or padding are invalid.');
+  }
+
+  // Unseen cells start at zero. Absence from the damage list is never proof.
+  const cellCount = cols * rows;
+  if (!Array.isArray(blocked) || !Array.isArray(clear) || blocked.length + clear.length > cellCount) {
+    return reject('Invalid inspection masks.');
+  }
+  const state = new Uint8Array(cellCount);
+  const CLEAR = 1, BLOCKED = 2, RESERVED = 3;
+  for (const [indices, flag] of [[blocked, BLOCKED], [clear, CLEAR]]) {
+    for (const cell of indices) {
+      if (!integer(cell, 0, cellCount - 1) || state[cell] !== 0) {
+        return reject('Inspection cells must be in bounds, unique and disjoint.');
+      }
+      state[cell] = flag;
+    }
+  }
+
+  if (!Array.isArray(pieces) || !integer(pieces.length, 1, 18)) {
+    return reject('Expected between 1 and 18 requested pieces.');
+  }
+  const remaining = new Map();
+  for (const piece of pieces) {
+    if (!record(piece, ['key', 'id', 'w', 'h', 'rotate', 'rush'])) {
+      return reject('Incomplete piece record.');
+    }
+    const { key, id, w, h, rotate, rush } = piece;
+    if (typeof id !== 'string' || id.length > 16 || !/^[A-Za-z][A-Za-z0-9_-]{0,15}$/.test(id)
+        || typeof key !== 'string' || key.length > 19 || !key.startsWith(id + '.')
+        || !/^(?:[1-9]|1[0-8])$/.test(key.slice(id.length + 1)) || remaining.has(key)) {
+      return reject('Invalid or duplicate piece identity.');
+    }
+    if (!integer(w, 1, 3000) || !integer(h, 1, 3000)
+        || typeof rotate !== 'boolean' || typeof rush !== 'boolean') {
+      return reject(`Invalid dimensions or options for ${key}.`);
+    }
+    remaining.set(key, piece);
+  }
+
+  if (!record(result, ['placements', 'unplaced']) || !Array.isArray(result.placements)
+      || !Array.isArray(result.unplaced) || result.placements.length + result.unplaced.length !== pieces.length) {
+    return reject('The plan must account for every requested piece.');
+  }
+  for (const key of result.unplaced) {
+    if (typeof key !== 'string' || key.length > 19 || !remaining.delete(key)) {
+      return reject('Unknown or repeated unplaced piece.');
+    }
+  }
+
+  const cuts = [];
+  let area = 0;
+  for (const placement of result.placements) {
+    if (!record(placement, ['key', 'x', 'y', 'cw', 'ch', 'rotated'])) {
+      return reject('Incomplete placement record.');
+    }
+    const { key, x, y, cw, ch, rotated } = placement;
+    if (typeof key !== 'string' || key.length > 19 || !remaining.has(key)) {
+      return reject('Unknown or repeated placement.');
+    }
+    const piece = remaining.get(key);
+    remaining.delete(key);
+    if (typeof rotated !== 'boolean' || (rotated && !piece.rotate)) {
+      return reject(`Invalid rotation for ${key}.`);
+    }
+    const w = rotated ? piece.h : piece.w;
+    const h = rotated ? piece.w : piece.h;
+    if (!integer(x, 0, cols - 1) || !integer(y, 0, rows - 1)
+        || cw !== Math.ceil((w + 2 * pad) / pitch) || ch !== Math.ceil((h + 2 * pad) / pitch)
+        || x + cw > cols || y + ch > rows) {
+      return reject(`Invalid footprint or out-of-bounds placement for ${key}.`);
+    }
+
+    // Check the whole reservation, including padding and rounded-up slack.
+    for (let row = y; row < y + ch; row++) {
+      for (let col = x; col < x + cw; col++) {
+        const cell = row * cols + col;
+        if (state[cell] === RESERVED) return reject(`${key} overlaps another reservation at cell ${cell}.`);
+        if (state[cell] === BLOCKED) return reject(`${key} touches blocked cell ${cell}.`);
+        if (state[cell] !== CLEAR) return reject(`${key} lacks inspection at cell ${cell}.`);
+        state[cell] = RESERVED;
+      }
+    }
+    cuts.push({ key, id: piece.id, x: x * pitch + pad, y: y * pitch + pad, w, h, rotated, rush: piece.rush });
+    area += w * h;
+  }
+  // Count equality plus deleting each identity exactly once proves completeness.
+  return { ok: true, errors: [], cuts, area };
+}
+
+return {audit};
+})();
+
+modules['engine.mjs']=(()=>{
+const { settings, cells }=modules['input.mjs'];
+const { scout, examine, failsInspection }=modules['vision.mjs'];
+const { plan }=modules['nest.mjs'];
+const { audit }=modules['audit.mjs'];
+
+const schema = 'scrapshift/1';
+const policy = Object.freeze({targetedRounds: 3, anchorsPerPlan: 600000});
+
+function ascending(values) {
+  return [...values].sort((a,b) => a-b);
+}
+
+function footprint(placement, cols) {
+  const {x,y,cw,ch} = placement;
+  const result = [];
+  for (let row=y; row<y+ch; row++) {
+    for (let col=x; col<x+cw; col++) result.push(row*cols+col);
+  }
+  return result;
+}
+
+function decide(sheet, model, read, notify) {
+  const {width, height, pad, orders, manual, cols, rows} = sheet;
+  const config = {width, height, pad, orders, manual};
+  const total = cols*rows;
+  const blocked = new Set([...cells(model.coarse,total), ...manual]);
+  const clear = new Set(), faults = new Set(), rounds = [];
+  function inspect(request, observed) {
+    for (const cell of request) {
+      if (blocked.has(cell) || clear.has(cell)) continue;
+      const reading = read(cell);
+      if (reading?.cell !== cell || !Number.isInteger(reading.hits) || reading.hits < 0 ||
+          reading.hits > 1024 || !Number.isInteger(reading.largest) || reading.largest < 0 ||
+          reading.largest > reading.hits || (!!reading.hits !== !!reading.largest)) {
+        throw new Error('Inspection tool returned missing or invalid evidence. No layout released.');
+      }
+      observed.push({cell, hits:reading.hits, largest:reading.largest});
+      if (failsInspection(reading)) {
+        blocked.add(cell);
+        faults.add(cell);
+      } else clear.add(cell);
+    }
+  }
+
+  // Every veto adds at least one new exclusion. Limit repeat planning by
+  // switching once to a complete survey if three targeted proposals fail.
+  for (let i=0; i<=policy.targetedRounds; i++) {
+    const sweep = i===policy.targetedRounds;
+    const observed=[];
+    const previous = new Set(clear);
+    if (sweep) {
+      notify({stage:'sweep', number:i+1});
+      inspect(Array.from({length:total}, (_,k) => k), observed);
+    }
+    notify({stage:'plan', number:i+1, blocked:blocked.size});
+    const proposed = plan({...sheet, blocked:ascending(blocked)}, {budget:policy.anchorsPerPlan});
+    const footprints = proposed.placements.map(p => ({key:p.key, cells:footprint(p,cols)}));
+    const request = footprints.flatMap(p => p.cells);
+    const reused = request.filter(cell=>previous.has(cell)).length;
+    notify({stage:'inspect', number:i+1, reserved:request.length});
+    inspect(request, observed);
+    const conflicts = footprints.map(p => ({key:p.key, cells:p.cells.filter(c=>blocked.has(c))}))
+      .filter(p => p.cells.length);
+    rounds.push({
+      mode: sweep ? 'sweep' : 'targeted',
+      ...proposed, observed, reused, conflicts
+    });
+    if (conflicts.length) {
+      notify({stage:'veto', number:i+1, pieces:conflicts.length});
+      continue;
+    }
+    notify({stage:'audit', number:i+1});
+    const evidence = {blocked:ascending(blocked), clear:ascending(clear), faults:ascending(faults)};
+    const checked = audit({...sheet,...evidence},proposed);
+    if (!checked.ok) throw new Error('Layout withheld. ' + checked.errors[0]);
+    return {schema,config,model,rounds,evidence,cuts:checked.cuts,area:checked.area};
+  }
+  throw new Error('No consistent layout after the complete survey. Nothing released.');
+}
+
+function run(config, pixels, notify=()=>{}) {
+  const sheet=settings(config);
+  notify({stage:'scan'});
+  const model=scout(sheet,pixels);
+  return decide(sheet,model,cell=>examine(sheet,pixels,model,cell),notify);
+}
+
+// Reconstruct decisions from recorded sensor outputs. No image is inferred
+// from a digest. A real photograph is deliberately absent from the receipt.
+function replayEvidence(report) {
+  if (report?.schema !== schema || !Array.isArray(report.rounds) ||
+      !report.rounds.length || report.rounds.length > policy.targetedRounds+1) {
+    throw new Error('Unrecognized receipt or invalid number of rounds.');
+  }
+  const sheet=settings(report.config);
+  const size=sheet.cols*sheet.rows;
+  const model=report.model;
+  if (!Array.isArray(model?.background) || model.background.length !== 3 ||
+      !model.background.every(c=>Number.isInteger(c) && c>=0 && c<=255) ||
+      !Number.isInteger(model.dispersion) || model.dispersion<0 || model.dispersion>16 ||
+      model.cutoff !== Math.max(28,4*model.dispersion+6) || model.coarseSamples!==64 ||
+      model.coarseMinimum!==12 || model.minGroup!==7 || model.minHits!==32) {
+    throw new Error('Invalid scout model in receipt.');
+  }
+  const observed = new Map();
+  for (const round of report.rounds) {
+    if (!Array.isArray(round.observed) || round.observed.length>size) throw new Error('Invalid inspection list.');
+    for (const reading of round.observed) {
+      if (observed.has(reading?.cell)) throw new Error('Inspection repeated in receipt.');
+      observed.set(reading?.cell,reading);
+    }
+  }
+  const repeat=decide(sheet,model,cell=>observed.get(cell),()=>{});
+  if (JSON.stringify(repeat) !== JSON.stringify(report)) throw new Error('Replay disagrees with recorded decisions.');
+  return repeat;
+}
+
+// Main-thread release gate. Derive evidence again from the caller's own
+// image copy and settings, with no reliance on worker-reported cut sizes.
+function verifyResult(config, pixels, report) {
+  const sheet=settings(config), {width,height,pad,orders,manual}=sheet;
+  const equal=(left,right)=>JSON.stringify(left)===JSON.stringify(right);
+  const model=scout(sheet,pixels);
+  if (report?.schema!==schema || !equal({width,height,pad,orders,manual},report.config) ||
+      !equal(model, report.model) || !Array.isArray(report.rounds) || !report.rounds.length ||
+      report.rounds.length>policy.targetedRounds+1) throw new Error('Stale settings or incompatible inspection.');
+  const blocked=new Set([...model.coarse,...manual]), clear=new Set(), faults=new Set();
+  for (const round of report.rounds) {
+    if (!Array.isArray(round.observed) || round.observed.length > sheet.rows*sheet.cols) {
+      throw new Error('Invalid inspection count.');
+    }
+    for (const reading of round.observed) {
+      const [cell]=cells([reading?.cell],sheet.cols*sheet.rows);
+      if (blocked.has(cell) || clear.has(cell) || !equal(examine(sheet,pixels,model,cell),reading)) {
+        throw new Error('Inspection evidence does not match these pixels.');
+      }
+      if (failsInspection(reading)) {
+        blocked.add(cell);
+        faults.add(cell);
+      } else clear.add(cell);
+    }
+  }
+  const evidence={blocked:ascending(blocked),clear:ascending(clear),faults:ascending(faults)};
+  const checked=audit({...sheet,...evidence},report.rounds.at(-1));
+  if (!checked.ok || !equal(checked.cuts,report.cuts) || checked.area!==report.area ||
+      !equal(evidence,report.evidence)) throw new Error('Independent check failed. No layout released.');
+  return checked;
+}
+
+return {schema,policy,run,replayEvidence,verifyResult};
+})();
+
+modules['release.mjs']=(()=>{
+const { settings }=modules['input.mjs'];
+const { samples, renderSample }=modules['samples.mjs'];
+const { verifyResult, run, replayEvidence }=modules['engine.mjs'];
+const { audit }=modules['audit.mjs'];
+
+async function digest(value) {
+  if (!globalThis.crypto?.subtle) throw new Error('Receipt hashing requires a local file, localhost or HTTPS.');
+  const bytes = typeof value === 'string' ? new TextEncoder().encode(value) : value;
+  const data = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+  return Array.from(data,b => b.toString(16).padStart(2,'0')).join('');
+}
+
+async function receipt(sample, config, pixels, report) {
+  verifyResult(config,pixels,report);
+  const source = {sample, rasterSHA256: await digest(pixels)};
+  const body = {source, report};
+  return {...body, sha256:await digest(JSON.stringify(body))};
+}
+
+async function replay(packet) {
+  const {source, report, sha256}=packet || {};
+  if (!source || !/^[a-f0-9]{64}$/.test(source.rasterSHA256) ||
+      (source.sample!==null && !samples.some(s=>s.id===source.sample)) ||
+      sha256!==await digest(JSON.stringify({source,report}))) {
+    throw new Error('The receipt is incomplete or its checksum disagrees.');
+  }
+  replayEvidence(report);
+  if (source.sample!==null) {
+    const sheet=settings(report.config);
+    const pixels=renderSample(source.sample,sheet.pxWidth,sheet.pxHeight);
+    if (await digest(pixels)!==source.rasterSHA256) throw new Error('Sample digest mismatch.');
+    const fromRaster=run(report.config,pixels);
+    if (JSON.stringify(fromRaster)!==JSON.stringify(report)) throw new Error('The sample does not reproduce these decisions.');
+  }
+  return {pixelsReplayed:source.sample!==null, placed:report.cuts.length,
+    pending:report.rounds.at(-1).unplaced.length, area:report.area, rounds:report.rounds.length};
+}
+
+// Recompute millimetre geometry before serialization. Uploaded strings
+// cannot supply markup, formula prefixes, dimensions or cut coordinates.
+function releaseData(report) {
+  const sheet=settings(report.config), last=report.rounds.at(-1);
+  const result=audit({...sheet,...report.evidence},last);
+  if (!result.ok || result.area!==report.area || JSON.stringify(result.cuts)!==JSON.stringify(report.cuts)) {
+    throw new Error('Invalid export. Please run the planner again.');
+  }
+  return {sheet, cuts:result.cuts, pending:last.unplaced};
+}
+
+function manifest(report) {
+  const {sheet,cuts,pending}=releaseData(report);
+  const rows = ['piece,status,x_mm,y_mm,width_mm,height_mm,rotated_90,rush,allowance_mm,stock_w_mm,stock_h_mm'];
+  for (const part of sheet.pieces) {
+    const cut=cuts.find(c=>c.key===part.key);
+    const line=[part.key, pending.includes(part.key)?'pending':'placed',cut?.x??'',cut?.y??'',
+      cut?.w??part.w,cut?.h??part.h,cut ? +cut.rotated : '',+part.rush,sheet.pad,sheet.width,sheet.height];
+    rows.push(line.join(','));
+  }
+  return rows.join('\r\n')+'\r\n';
+}
+
+function drawing(report) {
+  const {sheet,cuts,pending}=releaseData(report);
+  if (!cuts.length) throw new Error('There are no placed cuts to draw.');
+  const {width:W,height:H,pitch,cols,manual}=sheet;
+  const line=Math.max(.08,Math.min(W,H)/950);
+  const f = n=>+n.toFixed(3);
+  const damages=report.evidence.blocked.map(i=>
+    `<rect x="${(i%cols)*pitch}" y="${Math.floor(i/cols)*pitch}" width="${pitch}" height="${pitch}" fill="${manual.includes(i)?'#c5cee6':'#f6bc9b'}"/>`);
+  const boxes=[], labels=[];
+  for (const {x,y,w,h,key,rotated} of cuts) {
+    boxes.push(`<rect id="cut-${key}" x="${x}" y="${y}" width="${w}" height="${h}"/>`);
+    const title=key+(rotated?' ↻':''), dims=w+' × '+h+' mm';
+    const font=f(Math.min(Math.min(W,H)*.028,h/4,w/(Math.max(title.length,dims.length)*.72)));
+    labels.push(`<g transform="translate(${x+w/2} ${y+h/2})" font-size="${font}"><text y="${f(-font*.2)}" font-weight="bold">${title}</text><text y="${f(font*1.2)}" font-size="${f(font*.8)}">${dims}</text></g>`);
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="title notes">
+<title id="title">Scrapshift review drawing • ${W} × ${H} mm • ${cuts.length} placed</title>
+<desc id="notes">Verify actual stock and measurements before cutting. Not machine instructions. Upper-left origin. Orange indicates scan exclusions. Blue-gray indicates manual exclusions. Unshaded space may be uninspected. Pending: ${pending.join(', ')||'none'}.</desc>
+<g id="reference" fill="white"><rect width="${W}" height="${H}"/>${damages.join('')}<rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#526264" stroke-width="${f(line*2)}" stroke-dasharray="${f(line*6)} ${f(line*4)}"/></g>
+<g id="blanks" stroke="#132823" fill="none" stroke-width="${f(line)}">${boxes.join('\n')}</g>
+<g id="labels" font-family="sans-serif" fill="#132823" text-anchor="middle">${labels.join('\n')}</g>
+</svg>`;
+}
+
+return {digest,receipt,replay,manifest,drawing};
+})();
+
+modules['session.mjs']=(()=>{
+// A worker owns one immutable request. No singleton worker can retain an
+// old pixel buffer, a stale frontier or the previous customer's cut list.
+function createJob(config, pixels, onProgress, timeout=9000) {
+  let worker, url, timer, closed=false, abort;
+  function cleanup() {
+    clearTimeout(timer);
+    worker?.terminate();
+    if (url) URL.revokeObjectURL(url);
+    closed=true;
+  }
+  const promise=new Promise((resolve,reject)=>{
+    abort=message=>{
+      if (closed) return;
+      cleanup();
+      reject(new Error(message));
+    };
+    try {
+      if (typeof packagedWorker!=='undefined') {
+        url=URL.createObjectURL(new Blob([packagedWorker],{type:'text/javascript'}));
+        worker=new Worker(url,{name:'scrapshift-planner'});
+      } else {
+        worker=new Worker(new URL('./worker.mjs',import.meta.url),{name:'scrapshift-planner',type:'module'});
+      }
+      timer=setTimeout(()=>abort('Planning exceeded its time limit. Try a smaller cut list.'),timeout);
+      worker.onmessage=({data})=>{
+        if (closed) return;
+        if (data?.progress) return onProgress(data.progress);
+        if (data?.error) return abort(data.error);
+        if (!data?.report) return abort('The planner returned no usable result.');
+        cleanup();
+        resolve(data.report);
+      };
+      worker.onerror=e=>{
+        e.preventDefault();
+        abort('The planning worker stopped. Try again in a current browser with workers enabled.');
+      };
+      worker.onmessageerror=()=>abort('The planner could not read the request.');
+      const copy=pixels.slice();
+      worker.postMessage({config,pixels:copy},[copy.buffer]);
+    } catch {
+      abort('Could not start the planning worker. Try the standalone file or a local web server.');
+    }
+  });
+  return {promise,cancel:()=>abort('Planning cancelled.')};
+}
+
+return {createJob};
+})();
+
+modules['icons.mjs']=(()=>{
+// Hand-drawn, shared 24-unit construction grid.
+const symbols={
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.8 2.8 0 1 1 4 2.5q-1.2.6-1.2 2.2M12 17h.01"/>',
+  shield:'<path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Zm-4 9.7 2.6 2.7L16 9"/>',
+  chevron:'<path d="m6 9 6 6 6-6"/>',
+  next:'<path d="m9 6 6 6-6 6"/>',
+  arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  ruler:'<path d="M3 15 15 3l6 6L9 21Zm4-4 2.5 2.5M10 8l2 2m1-5 2.5 2.5"/>',
+  pencil:'<path d="m4 16 12-12q1.5-1.5 3 0l1 1q1.5 1.5 0 3L8 20l-5 1Zm10-10 4 4"/>',
+  upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/>',
+  download:'<path d="M12 3v13m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/>',
+  brush:'<path d="m4 15 11-12 6 6-12 11H7L3 16Zm5-5 6 6m-6 4h12"/>',
+  expand:'<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>',
+  collapse:'<path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/>',
+  table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/>',
+  rotate:'<path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6"/>',
+  flag:'<path d="M5 21V4q3-2 7 0t7 0v10q-3 2-7 0t-7 0"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  play:'<path d="M6 4.8q0-2 2-.8l12 7.2q1.4.8 0 1.6L8 20q-2 1.2-2-.8Z" fill="currentColor" stroke="none"/>',
+  reset:'<path d="M3 5v6h6M3.3 11a8.7 8.7 0 1 1 2 7M12 7.5V12l3 2"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  check:'<path d="m4.5 12.5 5 5L20 6.5"/>',
+  done:'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.8 3L16 9"/>',
+  alert:'<path d="M10.5 4q1.5-2.7 3 0L22 19q1 2-1.5 2h-17Q1 21 2 19ZM12 9v5m0 3h.01"/>',
+  trace:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8m-8 4h8m-8 4h5"/>',
+  scan:'<path d="M3 8V6q0-3 3-3h2m8 0h2q3 0 3 3v2M3 16v2q0 3 3 3h2m8 0h2q3 0 3-3v-2M2 12h20"/>',
+  plan:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M10 3v18m0-8h11"/>',
+  photo:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="m4 18 5-5 3 3 5-6 4 5"/>',
+  receipt:'<path d="M5 3h14v18l-4-2-3 2-3-2-4 2Zm4 5h6m-6 4h6"/>',
+  print:'<path d="M6 8V3h12v5M6 17H3V9h18v8h-3m-12-3h12v7H6Zm11-2h.5"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/>'
+};
+function icon(name) {
+  return `<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${symbols[name]||''}</svg>`;
+}
+function hydrate(root=document) {
+  for (const host of root.querySelectorAll('[data-icon]')) host.outerHTML=icon(host.dataset.icon);
+}
+
+return {icon,hydrate};
+})();
+
+modules['plot.mjs']=(()=>{
+const { icon }=modules['icons.mjs'];
+const { failsInspection }=modules['vision.mjs'];
+
+const round2=n=>Number(n.toFixed(3));
+const counter=n=>String(n).padStart(2,'0');
+
+function ruler(node, length, vertical) {
+  const step=[5,10,20,25,50,100,200,250,500,1000].find(v=>v>=length/7);
+  node.replaceChildren();
+  for (let n=0; n<=length; n+=step/5) {
+    const tick=document.createElement('span');
+    tick.style[vertical?'top':'left']=(100*n/length)+'%';
+    if (n%step===0) {
+      tick.className='long';
+      tick.textContent=String(n);
+    }
+    node.append(tick);
+  }
+}
+
+function measurePlot(sheet) {
+  const bench=document.getElementById('bench');
+  const plot=document.getElementById('plot');
+  const narrow=bench.clientWidth<570;
+  const fit=Math.min((bench.clientWidth-(narrow?57:89))/sheet.width,
+    (bench.clientHeight-(narrow?56:81))/sheet.height);
+  plot.style.width=Math.max(1,fit*sheet.width)+'px';
+  plot.style.height=Math.max(1,fit*sheet.height)+'px';
+  ruler(document.getElementById('x-axis'),sheet.width,false);
+  ruler(document.getElementById('y-axis'),sheet.height,true);
+}
+
+function pieceTag(p, sheet, conflict, bright, n) {
+  const part=sheet.pieces.find(item=>item.key===p.key);
+  const {pitch,pad,width,height}=sheet;
+  const x=p.x*pitch+pad, y=p.y*pitch+pad;
+  const w=p.rotated?part.h:part.w,h=p.rotated?part.w:part.h;
+  const delta=Math.min(width,height)/400;
+  const color=conflict?'#ffb593':bright?'#183830':'#cfecff';
+  const ink=bright?'#0c2a26':'#fff';
+  const bg=conflict?'#802906':bright?'#fffdf0':'#001f57';
+  const mark=bright?'#163930':'#d6ff9b';
+  const label=sheet.orders.find(o=>o.id===part.id).qty>1?part.id+' '+p.key.split('.')[1]:part.id;
+  const title=`${p.key} • ${w} × ${h} mm at (${x}, ${y})${p.rotated?' • rotated':''}${part.rush?' • rush':''}`;
+  const details=w+' × '+h;
+  const size=Math.min(15*delta,h*.25,w/(Math.max(label.length,details.length*.72)*.67+1.4));
+  const index=Math.min(9*delta,h*.115,w*.12);
+  const corner=Math.min(7*delta,w/5,h/5);
+  const showType=size>=delta*5.2, showIndex=showType && h>size*4 && w>size*4;
+  const flag=part.rush?`<path d="M0 11V1Q3 0 5 1T10 1V8Q7 9 5 8T0 8" stroke="${mark}" fill="${mark}" stroke-width=".8" transform="translate(${w-index*2.05} ${index}) scale(${index/12})"/>`:'';
+  const turn=p.rotated?`<path d="M1 6a5.5 5.5 0 1 1 1 4M1 2v4h4" fill="none" stroke="${ink}" opacity=".95" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(${w-index*2} ${h-index*2}) scale(${index/12})"/>`:'';
+  return `<g class="piece${conflict?' conflict':''}" data-part="${part.id}" transform="translate(${x} ${y})">
+    <title>${title}</title>
+    <rect class="piece-fill" width="${w}" height="${h}" fill="${bg}" fill-opacity="${conflict?'.42':bright?'.25':'.24'}" stroke="${color}" stroke-width="${1.15*delta}"/>
+    <path d="M0 ${corner}V0H${corner} M${w-corner} 0H${w}V${corner} M${w} ${h-corner}V${h}H${w-corner} M${corner} ${h}H0V${h-corner}" fill="none" stroke="${conflict?'#ff9565':mark}" stroke-width="${Math.min(2*delta,corner/2)}"/>
+    ${showIndex?`<text x="${index*.9}" y="${index*1.85}" font-size="${index}" class="drawing-no" fill="${ink}" opacity=".82">${counter(n)}</text>${flag}${turn}`:''}
+    ${showType?`<text x="${w/2}" y="${h/2-size*.12}" text-anchor="middle" font-size="${round2(size)}" fill="${ink}" class="part-name">${label}</text>
+    <text x="${w/2}" y="${h/2+size*1.07}" text-anchor="middle" font-size="${round2(size*.735)}" class="part-size" fill="${ink}">${details}</text>`:''}
+  </g>`;
+}
+
+function cellLayer(sheet, indices, style) {
+  const {cols,pitch}=sheet;
+  const attrs=style==='manual'?'fill="url(#byHand)" stroke="#382950"':
+    style==='fine'?'fill="url(#detail)" stroke="#ff643f"':'fill="url(#damage)" stroke="#ffb472"';
+  const rects=indices.map(cell=>`<rect x="${(cell%cols)*pitch}" y="${Math.floor(cell/cols)*pitch}" width="${pitch}" height="${pitch}"/>`);
+  return `<g ${attrs} stroke-width="${pitch/28}" pointer-events="none">${rects.join('')}</g>`;
+}
+
+function patterns(pitch) {
+  const step=pitch/3;
+  const pattern=(id,bg,fg)=>`<pattern id="${id}" width="${step}" height="${step}" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+    <rect width="${step}" height="${step}" fill="${bg}" fill-opacity=".72"/>
+    <rect width="${step*.33}" height="${step}" fill="${fg}" fill-opacity=".95"/>
+  </pattern>`;
+  return `<defs>
+    ${pattern('damage','#e96d34','#ffd0a8')}
+    ${pattern('detail','#f34b32','#ffb7a3')}
+    ${pattern('byHand','#5f4797','#e1cbff')}
+    <pattern id="marking" width="${pitch}" height="${pitch}" patternUnits="userSpaceOnUse">
+      <path d="M0 ${pitch}V0H${pitch}" fill="none" stroke="white" opacity=".75" stroke-width="${pitch*.06}"/>
+    </pattern>
+  </defs>`;
+}
+
+function draw(sheet, report, view, marking, manual, cursor, showCursor) {
+  const svg=document.getElementById('overlay');
+  const {width,height,pitch,cols,rows}=sheet;
+  svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+  let html=patterns(pitch);
+  let alt=`${width} by ${height} millimetre sheet.`;
+  const round=report?.rounds[view];
+  if (round && !marking) {
+    const bad=new Set(round.conflicts.map(c=>c.key));
+    const [r,g,b]=report.model.background;
+    const bright=.299*r+.587*g+.114*b>154;
+    html+=round.placements.map((p,i)=>pieceTag(p,sheet,bad.has(p.key),bright,i+1)).join('');
+    alt+=` Layout ${view+1}. ${round.placements.length} placements. ${bad.size} conflict(s).`;
+    const fine=report.rounds.slice(0,view+1).flatMap(t=>t.observed.filter(failsInspection).map(c=>c.cell));
+    html+=cellLayer(sheet,report.model.coarse,'coarse')+cellLayer(sheet,fine,'fine');
+  }
+  if (marking) {
+    if (report) html+=cellLayer(sheet,report.model.coarse,'coarse')+cellLayer(sheet,report.evidence.faults,'fine');
+    html+=`<rect width="${cols*pitch}" height="${rows*pitch}" fill="url(#marking)"/>`;
+    if (showCursor) {
+      html+=`<rect x="${cursor%cols*pitch}" y="${Math.floor(cursor/cols)*pitch}" width="${pitch}" height="${pitch}" fill="#f2ff7a" fill-opacity=".32" stroke="#eeff56" stroke-width="${pitch*.12}"/>`;
+    }
+  }
+  if (marking || round) html+=cellLayer(sheet,manual,'manual');
+  svg.innerHTML=html;
+  svg.setAttribute('aria-label',alt);
+}
+
+function legend(report, view, sheet) {
+  if (!report || view<0) {
+    return `<span class="row">${icon('photo')}Original scan</span><span>${sheet.pxWidth} × ${sheet.pxHeight} px · normalized</span>`;
+  }
+  const round=report.rounds[view];
+  const fine=report.rounds.slice(0,view+1).some(t=>t.observed.some(failsInspection));
+  return `<div class="legend-items row">
+    <span><b class="key cut"></b>Blank</span>
+    ${report.model.coarse.length?'<span><b class="key damage"></b>Damage</span>':''}
+    ${fine?'<span><b class="key detail"></b>Fine scan</span>':''}
+    ${sheet.manual.length?'<span><b class="key manual"></b>Manual</span>':''}
+    </div>
+    <span class="grid-label">${round.conflicts.length?round.conflicts.length+' flagged':sheet.pitch+' mm grid'}</span>`;
+}
+
+return {measurePlot,draw,legend};
+})();
+
+modules['views.mjs']=(()=>{
+const { icon }=modules['icons.mjs'];
+const { samples }=modules['samples.mjs'];
+const { failsInspection }=modules['vision.mjs'];
+
+function escapeText(value) {
+  return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+const n=value=>value.toLocaleString('en-US');
+const plural=(v,word)=>n(v)+' '+word+(v===1?'':'s');
+const partName=key=>key.replace('.',' ');
+const strategyNames={
+  'large-first':'Large first','small-first':'Small first','edge-fit':'Edge contact',
+  compact:'Compact beam','fill-gaps':'Fill gaps',wide:'Wide beam',empty:'No placements',
+  enumerate:'Enumeration'
+};
+const proofs={
+  'all-fit':'Every requested piece fits.',
+  'area-bound':'The result reaches the grid area bound for these objectives.',
+  enumerated:'The solver exhausted the remaining small search space.',
+  null:'A better layout may exist. This was a bounded search.'
+};
+
+function orderHTML(order,index) {
+  const field=(key,label,numeric)=>`<input name="${key}" aria-label="${label}, line ${index+1}" value="${escapeText(order[key])}" autocomplete="off" ${numeric?'inputmode="numeric" maxlength="4"':'maxlength="16" spellcheck="false"'}>`;
+  const toggle=(key,label,glyph)=>`<button type="button" name="${key}" class="switch ${key}" title="${label}" aria-label="${label}, line ${index+1}" aria-pressed="${!!order[key]}">${icon(glyph)}</button>`;
+  return `<div class="order-row" data-line="${index}">
+    ${field('id','Part ID',false)}${field('w','Width in millimetres',true)}${field('h','Height in millimetres',true)}${field('qty','Quantity',true)}
+    ${toggle('rotate','Allow 90° rotation','rotate')}${toggle('rush','Rush priority','flag')}
+    <button class="remove" name="remove" title="Remove part" aria-label="Remove line ${index+1}">${icon('close')}</button>
+  </div>`;
+}
+
+function sampleHTML(current) {
+  const hints=['Watch two repairs recover the full order.','See which rush orders stay pending.','Plan around a torn corner.'];
+  return `<p class="intro">These generated sheets have their own cut lists. Choosing one replaces the current photo, marks and edits.</p>
+  <div class="choices">${samples.map((s,i)=>`<button class="choice" data-sample="${s.id}">
+    <b class="swatch ${s.id}"></b><div><strong>${s.name} · ${s.width} × ${s.height} mm</strong>
+    <small>${hints[i]}</small></div>${icon(current===s.id?'reset':'next')}</button>`).join('')}</div>`;
+}
+
+function summary(report, sheet, busy, failed, marking) {
+  if (!report || marking) {
+    const heading=marking?'Mark hidden damage':busy?'Planning cuts…':failed?'Plan withheld':'Ready to plan';
+    const sub=marking?'Select extra cells on the scan. Replan to apply your exclusions.':
+      busy?'Checking pixels, trying layouts and verifying coordinates.':
+      failed?'Resolve the message above and try again. No previous cuts can be exported.':
+      'Run the planner to check your cut list against this sheet.';
+    return `<div class="waiting"><span>${icon(marking?'brush':busy?'clock':failed?'alert':'plan')}${heading}</span><p>${sub}</p></div>`;
+  }
+  const last=report.rounds.at(-1), count=report.cuts.length, t=sheet.pieces.length;
+  const cover=(report.area*100/(sheet.width*sheet.height)).toFixed(1);
+  const partial=last.unplaced.length>0;
+  const heading=!count?'No fit found':partial?'Partial layout':'Layout checked';
+  const metric=(value,label)=>`<div><strong>${value}</strong><span>${label}</span></div>`;
+  return `<div class="row spread outcome-head"><span class="row result-state${partial?' partial':''}">${icon(partial?'alert':'done')}${heading}</span>
+    <button class="quiet" data-trace>View trace${icon('next')}</button></div>
+  <div class="figures">
+    ${metric(count+'<em> / '+t+'</em>','Placed')}
+    ${metric(cover+'<em>%</em>','Sheet used')}
+    ${metric(report.rounds.length-1,report.rounds.length===2?'Replan':'Replans')}
+  </div>
+  ${partial?`<div class="held">Pending · ${last.unplaced.map(partName).join(', ')}</div>`:''}`;
+}
+
+function viewButtons(report, view) {
+  const button=(label,v)=>`<button data-view="${v}" aria-pressed="${v===view}">${label}</button>`;
+  return button('Scan',-1)+(report?.rounds.map((r,i)=>
+    button(i===report.rounds.length-1?'Final plan':'Draft '+(i+1),i)).join('')||'');
+}
+
+function runTrail(report, view, sheet) {
+  const {rounds, model, evidence}=report;
+  const last=rounds.length-1;
+  const block=(glyph,title,description,i,kind)=>`<button data-view="${i}" aria-pressed="${view===i}" class="step ${kind}">
+    <span class="node">${icon(glyph)}</span>
+    <span class="step-copy"><strong>${title}</strong><small>${description}</small></span></button>`;
+  const row=[block('scan','Surface scan',plural(model.coarse.length,'cell')+' blocked',-1,'start'),
+    ...rounds.map((r,i)=>i===last?
+      block('done','Final check',plural(report.cuts.length,'cut')+' checked',i,'finish'):
+      block('alert','Draft '+(i+1),plural(r.conflicts.length,'conflict'),i,'veto'))];
+  const info=evidence.faults.length?`Fine inspection ruled out ${plural(evidence.faults.length,'extra cell')}.`:
+      'Fine inspection found no further conflicts.';
+  const dim=sheet.cols*sheet.rows-evidence.clear.length-evidence.blocked.length;
+  return `<div class="row spread"><h2>Inspection trail</h2><button data-trace class="quiet">${icon('trace')}Details</button></div>
+    <div class="steps">${row.join('<span class="connector">'+icon('arrow')+'</span>')}</div>
+    <p>${info} ${plural(evidence.clear.length,'cell')} passed. ${dim?plural(dim,'other cell')+' stayed uninspected.':'Every cell has a decision.'}</p>`;
+}
+
+function traceHTML(report,sheet) {
+  const {model,rounds,area,cuts,evidence}=report;
+  const last=rounds.at(-1);
+  const card=(glyph,title,copy,foot,v)=>`<section class="trace-block">
+    <div class="row spread"><h3 class="row">${icon(glyph)}${title}</h3><button class="quiet" data-jump="${v}">Show${icon('next')}</button></div>
+    <p>${copy}</p><div class="mono">${foot}</div></section>`;
+  const scout=card('scan','Surface model',
+    `Sampled ${model.coarseSamples} pixels per ${sheet.pitch} mm cell. ${plural(model.coarse.length,'cell')} crossed the coarse threshold. ${plural(sheet.manual.length,'manual mark')} supplied.`,
+    `${sheet.cols} × ${sheet.rows} GRID · RGB ${model.background.join('/')} · Δ ≥ ${model.cutoff}`,-1);
+  const traces=rounds.map((r,i)=>{
+    const faults=r.observed.filter(failsInspection), count=r.placements.length;
+    const change=r.conflicts.length?
+      `Rejected ${r.conflicts.map(c=>partName(c.key)).join(', ')}. Added ${plural(faults.length,'exclusion')} and replanned.`:
+      `No conflicts under the ${plural(count,'reservation')}. ${proofs[r.stats.proof]}`;
+    const text=(r.mode==='sweep'?'After three vetoes the agent inspected every remaining cell before planning. ':'')+
+      `${plural(r.observed.length,'new cell')} inspected, ${n(r.reused)} prior checks reused. ${change}`;
+    return card(r.conflicts.length?'alert':'plan','Pass '+(i+1)+' · '+strategyNames[r.stats.strategy],text,
+      `${n(r.stats.evaluated)} ANCHORS · ${n(r.stats.states)} STATES${r.stats.exhausted?' · BUDGET REACHED':''}`,i);
+  }).join('');
+  const total=rounds.reduce((sum,r)=>sum+r.stats.evaluated,0);
+  const note=last.unplaced.length?` Pending work remains for ${last.unplaced.map(partName).join(', ')}.`:'';
+  return `<div class="trace-list">${scout}${traces}
+    <section class="trace-block final"><h3 class="row">${icon('shield')}Independent audit</h3>
+    <p>Rechecked the original pixels and rebuilt ${plural(cuts.length,'cut')} from the order dimensions. Verified bounds, rotation, spacing, identities and cell evidence.${note}</p>
+    <div class="mono">${n(area)} mm² PLACED · ${n(total)} TOTAL ANCHORS</div></section></div>
+    <p class="hint">The fine check flags at least ${model.minGroup} connected outlier pixels or ${model.minHits} scattered outliers per 32 × 32 cell. It found ${plural(evidence.faults.length,'additional cell')} on this run. A check cannot establish the physical condition of the sheet.</p>`;
+}
+
+function settingsHTML(sheet, upload, hasImage) {
+  const number=(label,id,current,min,max)=>`<label>${label} <span>mm</span><input type="number" id="${id}" min="${min}" max="${max}" step="1" value="${current}"></label>`;
+  return `${upload?`<p class="intro">Use an overhead photo of a single-color remnant. Crop exactly to all four edges, avoid glare and keep the sheet flat.</p>
+    <label class="file-zone">${icon('photo')}Choose a JPEG or PNG<input id="photo-file" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png"></label>
+    <div class="preview" id="photo-preview" hidden><canvas id="thumb"></canvas><span id="photo-size"></span></div>`:
+    '<p class="intro">Enter measured dimensions. The allowance reserves space on every side of each blank, including at the sheet edge.</p>'}
+    <div class="fields">${number('Width','width',sheet.width,50,3000)}${number('Height','height',sheet.height,50,3000)}
+    ${number('Allowance','pad',sheet.pad,0,10)}</div>
+    <p class="hint" id="grid-note"></p>
+    <p class="hint">${upload?'Up to 12 MB and 24 megapixels. Photos stay in this tab. Your cut list carries over. A new photo clears manual marks.':
+      (hasImage?'The cropped image must match the sheet proportions within 2%. ':'The generated sample will be redrawn to scale. ')+'Changing dimensions clears manual marks.'}</p>
+    <p class="problem" id="form-error" role="alert" hidden></p>
+    <div class="modal-actions"><button class="button" data-close>Cancel</button><button id="save-sheet" class="button solid" ${upload?'disabled':''}>${icon('scan')}Apply &amp; plan</button></div>`;
+}
+
+function csvHTML() {
+  return `<p class="intro">Paste up to 18 individual pieces or choose a CSV file. Use whole millimetres and 1 for yes, 0 for no. Importing replaces the cut list.</p>
+    <label class="file-zone compact">${icon('upload')}Choose CSV<input type="file" id="csv-file" accept=".csv,text/csv"></label>
+    <label class="csv-label" for="csv-input">Order rows</label>
+    <textarea id="csv-input" rows="7" spellcheck="false" maxlength="8192"></textarea>
+    <p class="problem" id="form-error" role="alert" hidden></p>
+    <div class="modal-actions"><button id="template" class="quiet">${icon('download')}Get template</button><button id="apply-csv" class="button solid">Import &amp; plan</button></div>`;
+}
+
+function exportHTML(report,sheet,checksum) {
+  const last=report.rounds.at(-1);
+  const file=(action,ico,name,note,disabled=false)=>`<button class="file-out row" data-download="${action}" ${disabled?'disabled':''}>
+    ${icon(ico)}<span><strong>${name}</strong><small>${note}</small></span>${icon('download')}</button>`;
+  const rows=report.cuts.map((c,i)=>`<tr><td>${i+1}</td><td>${c.key}</td><td>${c.x}</td><td>${c.y}</td><td>${c.w} × ${c.h}</td><td>${c.rotated?'90°':'0°'}</td></tr>`).join('');
+  return `<p class="intro">${sheet.width} × ${sheet.height} mm sheet · ${sheet.pad} mm per-side allowance. Measure from the top left, rightward and down.</p>
+    ${last.unplaced.length?`<p class="warning-note">Pending · ${last.unplaced.join(', ')}. These parts have no cut coordinates.</p>`:''}
+    ${rows?`<div class="scroll-table"><table><thead><tr><th>#</th><th>Part</th><th>X</th><th>Y</th><th>W × H</th><th>Turn</th></tr></thead><tbody>${rows}</tbody></table></div>`:''}
+    <div class="files">
+    ${file('svg','plan','Layout SVG','Measured review drawing',!report.cuts.length)}
+    ${file('csv','table','Coordinates CSV','Placed and pending pieces')}
+    ${file('json','receipt','Run receipt JSON','Trace and evidence, no image',!checksum)}
+    </div>
+    <p class="hint">${checksum?'Receipt '+checksum.slice(0,12)+' · ':'Open the local file or use HTTPS for receipt hashing. '}Review the vinyl before cutting. These files do not control equipment.</p>
+    <div class="modal-actions"><button class="button" data-close>Close</button><button class="button solid" id="print-plan" ${!report.cuts.length?'disabled':''}>${icon('print')}Print review</button></div>`;
+}
+
+function guideHTML() {
+  return `<p class="intro">Scrapshift fits rectangular blanks around visible damage in leftover sign vinyl. Everything runs in your browser.</p>
+    <ol class="guide">
+      <li><strong>Start with a remnant.</strong> Try Cobalt blue, then switch between the two rejected drafts and the final plan. Load a photo to use your own sheet.</li>
+      <li><strong>Set the scale.</strong> Click the measurements under the sheet name. Enter its real width, height and the allowance on each edge of a piece. Two adjacent 5 mm allowances leave at least 10 mm between cuts.</li>
+      <li><strong>Enter the order.</strong> Edit the list or import CSV. The circular arrow allows a quarter turn. The flag gives that line rush priority. The planner tries to fit the most rush pieces, then the most pieces overall, then the largest cut area.</li>
+      <li><strong>Inspect the plan.</strong> Run the planner. Orange cells mark broad damage. Red cells failed a finer check. Review every placement against the actual sheet. Use Mark damage to add exclusions by clicking, dragging or pressing the arrow keys and Space. Select Replan.</li>
+      <li><strong>Export the checked layout.</strong> The coordinates are in millimetres. The JSON receipt includes part IDs, measurements and evidence. It excludes the source photo. A reload clears your changes.</li>
+    </ol>
+    <details><summary>What the agent checks</summary><p>It estimates the dominant vinyl color from the image, excludes strong outliers, searches for layouts and looks for fine scratches under proposed pieces. A failed inspection adds a new exclusion and triggers another search. A separate auditor rechecks the reservations and actual cut dimensions.</p></details>
+    <details><summary>Where the plan can be wrong</summary><p>Use uniform stock only. Perspective, uneven lighting, patterned vinyl, glare and faint or hidden damage can fool the detector. The search rounds footprints up to a grid and has a fixed work limit. A pending part may still fit with manual nesting. Sheet use means placed blank area divided by total stock area. No savings are inferred.</p></details>
+    <div class="modal-actions"><button data-close class="button solid">Got it</button></div>`;
+}
+
+return {escapeText,orderHTML,sampleHTML,summary,viewButtons,runTrail,traceHTML,settingsHTML,csvHTML,exportHTML,guideHTML};
+})();
+
+modules['app.mjs']=(()=>{
+const { samples, renderSample }=modules['samples.mjs'];
+const { stock, settings, parseOrders, writeOrders, checkScale, imageHeader, limits }=modules['input.mjs'];
+const { verifyResult }=modules['engine.mjs'];
+const { receipt, manifest, drawing }=modules['release.mjs'];
+const { createJob }=modules['session.mjs'];
+const { icon, hydrate }=modules['icons.mjs'];
+const { measurePlot, draw, legend }=modules['plot.mjs'];
+const { orderHTML, sampleHTML, summary, viewButtons, runTrail, traceHTML, settingsHTML, csvHTML, exportHTML, guideHTML }=modules['views.mjs'];
+
+const el=id=>document.getElementById(id);
+const listen=(id,event,fn)=>el(id).addEventListener(event,fn);
+const click=(id,fn)=>listen(id,'click',fn);
+const modal=el('modal');
+const state={
+  sample:null, photo:null, sheet:null, pixels:null, orders:[], manual:[],
+  report:null, packet:null, view:-1, busy:false, error:false, job:null, revision:0,
+  marking:false, marks:new Set(), cursor:0, byKey:false, stroke:null,
+  expanded:false
+};
+
+function message(text) {
+  el('announce').textContent=text;
+}
+function warn(text='') {
+  state.error=!!text;
+  el('warning').hidden=!text;
+  el('warning').textContent=text;
+  if (text) message(text);
+}
+function modalError(text='') {
+  const box=el('form-error');
+  if (box) {
+    box.hidden=!text;
+    box.textContent=text;
+  }
+}
+function present(title,body,mode='') {
+  el('modal-title').textContent=title;
+  el('content').innerHTML=body;
+  modal.className=mode;
+  modal.showModal();
+  modal.scrollTop=0;
+}
+function download(name,data,type) {
+  const url=URL.createObjectURL(new Blob([data],{type}));
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  message('Download requested for '+name+'.');
+}
+
+function paintSheet(sheet,pixels) {
+  const canvas=el('scan');
+  canvas.width=sheet.pxWidth;
+  canvas.height=sheet.pxHeight;
+  canvas.getContext('2d').putImageData(new ImageData(pixels,canvas.width,canvas.height),0,0);
+  el('sheet-title').textContent=state.sample?.name || 'My remnant';
+  el('source-tag').textContent=state.sample?'Sample':'Photo';
+  el('dimensions').textContent=sheet.width+' × '+sheet.height+' mm';
+  el('allowance').textContent=sheet.pad+' mm allowance';
+  measurePlot(sheet);
+}
+
+function renderPlot() {
+  const {report,sheet,view,manual,marking,marks,cursor,byKey}=state;
+  draw(sheet,report,view,marking,marking?[...marks]:manual,cursor,byKey);
+  el('legend').innerHTML=legend(report,view,sheet);
+  el('legend').hidden=marking;
+  const round=report?.rounds[view];
+  const note=el('preview-caption');
+  note.hidden=marking || !round?.conflicts.length;
+  if (!note.hidden) {
+    note.textContent='Rejected draft · '+round.conflicts.map(p=>p.key.replace('.',' ')).join(', ')+' failed inspection.';
+  }
+  if (marking) {
+    const col=cursor%sheet.cols+1,row=Math.floor(cursor/sheet.cols)+1;
+    el('marks').textContent=marks.size+' manual · cell '+col+', '+row;
+  }
+}
+
+function showView(view) {
+  if (state.marking || view< -1 || view>=(state.report?.rounds.length??0)) return;
+  state.view=view;
+  const last=(state.report?.rounds.length??0)-1;
+  const final=!!state.report && view===last;
+  for (const btn of document.querySelectorAll('[data-view]')) btn.setAttribute('aria-pressed',String(Number(btn.dataset.view)===view));
+  el('export').disabled=!final;
+  el('export').title=final?'Export checked coordinates and trace':'Select the final plan before exporting';
+  el('view-status').textContent=view===-1?'Original scan':final?'Final plan selected. Export available.':'Rejected draft '+(view+1);
+  renderPlot();
+}
+
+function bookState() {
+  const count=state.orders.reduce((sum,o)=>sum+(/^\d+$/.test(o.qty)?Number(o.qty):0),0);
+  el('count').textContent=count+' / '+limits.pieces+' pieces';
+  el('count').classList.toggle('too-many',count>limits.pieces);
+  el('add').disabled=state.marking || count>=limits.pieces || state.orders.length>=limits.pieces;
+  el('run').disabled=state.busy || state.marking;
+  el('run').innerHTML=state.busy?icon('clock')+'Planning…':icon('play')+'Run planner';
+}
+
+function render() {
+  const {sheet,report,busy,error,marking}=state;
+  el('outcome').innerHTML=summary(report,sheet,busy,error,marking);
+  el('views').innerHTML=viewButtons(report,state.view);
+  el('views').hidden=marking;
+  el('mark').setAttribute('aria-pressed',String(marking));
+  el('mark').innerHTML=icon(marking?'close':'brush')+(marking?'Exit marking':'Mark damage');
+  el('mark').disabled=busy;
+  el('mark-grid').hidden=!marking;
+  el('mark-foot').hidden=!marking;
+  el('board').classList.toggle('marking',marking);
+  for (const id of ['samples','upload','settings','reset','import']) el(id).disabled=marking;
+  el('rows').inert=marking;
+  el('trail').hidden=!report || marking;
+  el('trail').innerHTML=report&&!marking?runTrail(report,state.view,sheet):'';
+  bookState();
+  if (marking) {
+    el('export').disabled=true;
+    renderPlot();
+  } else showView(state.view);
+}
+
+function cancelJob() {
+  state.revision++;
+  state.job?.cancel();
+  state.job=null;
+  state.busy=false;
+  state.report=null;
+  state.packet=null;
+  state.view=-1;
+  el('print').replaceChildren();
+  warn();
+}
+function edited() {
+  cancelJob();
+  render();
+}
+
+function showOrders(focus=-1) {
+  el('rows').innerHTML=state.orders.map(orderHTML).join('');
+  if (focus>=0) el('rows').children[focus]?.querySelector('input')?.select();
+  bookState();
+}
+function readOrders() {
+  const positive=value=>/^[0-9]+$/.test(String(value))?Number(value):NaN;
+  return state.orders.map(o=>({...o,w:positive(o.w),h:positive(o.h),qty:positive(o.qty)}));
+}
+
+async function execute() {
+  if (state.marking) return;
+  cancelJob();
+  const revision=state.revision;
+  try {
+    const config=settings({...state.sheet,orders:readOrders(),manual:state.manual});
+    state.sheet=config;
+    state.busy=true;
+    render();
+    const progress={scan:'Inspecting surface',plan:'Searching for placements',inspect:'Checking proposed cuts',veto:'Rejecting conflicts',sweep:'Checking all remaining cells',audit:'Auditing layout'};
+    state.job=createJob(config,state.pixels,e=>message(progress[e.stage]||'Planning'));
+    const report=await state.job.promise;
+    if (revision!==state.revision) return;
+    let packet=null;
+    if (globalThis.crypto?.subtle) packet=await receipt(state.sample?.id??null,config,state.pixels,report);
+    else verifyResult(config,state.pixels,report);
+    if (revision!==state.revision) return;
+    state.report=report;
+    state.packet=packet;
+    state.view=report.rounds.length-1;
+    message(`${report.cuts.length} of ${config.pieces.length} pieces placed in ${report.rounds.length} passes.`);
+  } catch (error) {
+    if (revision!==state.revision) return;
+    warn(error.message||'The layout could not be validated.');
+  } finally {
+    if (revision===state.revision) {
+      state.busy=false;
+      state.job=null;
+      render();
+    }
+  }
+}
+
+function useSample(sample) {
+  cancelJob();
+  state.photo?.close();
+  state.photo=null;
+  state.sample=sample;
+  state.sheet=stock(sample.width,sample.height,sample.pad);
+  state.orders=sample.orders.map(order=>({...order}));
+  state.manual=[];
+  state.pixels=renderSample(sample.id,state.sheet.pxWidth,state.sheet.pxHeight);
+  paintSheet(state.sheet,state.pixels);
+  showOrders();
+  execute();
+}
+function sampleDialog() {
+  present('Choose a sample',sampleHTML(state.sample?.id));
+  for (const btn of modal.querySelectorAll('[data-sample]')) btn.onclick=()=>{
+    modal.close();
+    useSample(samples.find(s=>s.id===btn.dataset.sample));
+  };
+}
+
+function raster(photo,sheet) {
+  checkScale(photo.width,photo.height,sheet);
+  const c=document.createElement('canvas');
+  c.width=sheet.pxWidth;
+  c.height=sheet.pxHeight;
+  const ctx=c.getContext('2d',{willReadFrequently:true});
+  ctx.imageSmoothingQuality='high';
+  ctx.drawImage(photo,0,0,c.width,c.height);
+  return ctx.getImageData(0,0,c.width,c.height).data;
+}
+
+function sheetDialog(upload) {
+  present(upload?'Load a sheet photo':'Sheet settings',settingsHTML(state.sheet,upload,!!state.photo));
+  let candidate=null, serial=0,closed=false;
+  const read=()=>stock(el('width').valueAsNumber,el('height').valueAsNumber,el('pad').valueAsNumber);
+  function updateNote() {
+    modalError();
+    try {
+      const s=read();
+      const dw=s.width%s.pitch,dh=s.height%s.pitch;
+      el('grid-note').textContent=`${s.cols} × ${s.rows} cells at ${s.pitch} mm. Each cut reserves its allowance and rounds up to whole cells.`+
+        ((dw||dh)?` Excluded margins are ${dw} mm right and ${dh} mm bottom.`:'');
+    } catch (error) { el('grid-note').textContent=error.message; }
+  }
+  updateNote();
+  for (const id of ['width','height','pad']) listen(id,'input',updateNote);
+  modal.addEventListener('close',()=>{
+    closed=true;
+    candidate?.close();
+  },{once:true});
+  if (upload) listen('photo-file','change',async e=>{
+    const token=++serial;
+    const file=e.target.files[0];
+    candidate?.close();
+    candidate=null;
+    el('save-sheet').disabled=true;
+    el('photo-preview').hidden=true;
+    modalError();
+    if (!file) return;
+    try {
+      if (file.size>limits.fileBytes) throw new Error('Choose a JPEG or PNG under 12 MB.');
+      const buffer=await file.arrayBuffer();
+      const header=imageHeader(new Uint8Array(buffer));
+      const image=await createImageBitmap(new Blob([buffer],{type:header.type}),{imageOrientation:'from-image'});
+      if (closed || serial!==token) {image.close(); return;}
+      candidate=image;
+      const preview=el('thumb');
+      preview.width=160;
+      preview.height=100;
+      const zoom=Math.min(160/image.width,100/image.height);
+      preview.getContext('2d').drawImage(image,0,0,image.width*zoom,image.height*zoom);
+      el('photo-size').textContent=image.width+' × '+image.height+' px · confirm measured size below';
+      el('photo-preview').hidden=false;
+      el('save-sheet').disabled=false;
+    } catch (error) {
+      if (!closed && token===serial) modalError(error.name==='InvalidStateError'?'That image did not decode. Try a different still JPEG or PNG.':error.message);
+    }
+  });
+  click('save-sheet',()=>{
+    try {
+      const next=read();
+      const photo=upload?candidate:state.photo;
+      if (upload && !photo) throw new Error('Choose a photo first.');
+      const pixels=photo?raster(photo,next):renderSample(state.sample.id,next.pxWidth,next.pxHeight);
+      const resize=next.width!==state.sheet.width || next.height!==state.sheet.height;
+      if (upload) {
+        state.photo?.close();
+        state.photo=candidate;
+        state.sample=null;
+        candidate=null;
+      }
+      cancelJob();
+      if (resize || upload) state.manual=[];
+      state.pixels=pixels;
+      state.sheet=next;
+      modal.close();
+      paintSheet(next,pixels);
+      execute();
+    } catch (error) {modalError(error.message);}
+  });
+}
+
+function csvDialog() {
+  present('Import cut list',csvHTML());
+  const input=el('csv-input'), fileField=el('csv-file');
+  const template=writeOrders(samples[0].orders);
+  try {input.value=writeOrders(readOrders());} catch {input.value=template;}
+  let sequence=0;
+  listen('csv-file','change',async()=>{
+    const file=fileField.files[0], serial=++sequence;
+    if (!file) return;
+    input.value='';
+    modalError();
+    try {
+      if (file.size>limits.csvBytes) throw new Error('Use a CSV under 8 KB.');
+      const value=await file.text();
+      if (input.isConnected && sequence===serial) input.value=value;
+    } catch (error) {if (input.isConnected && sequence===serial) modalError(error.message);}
+  });
+  input.oninput=()=>{sequence++; modalError();};
+  click('template',()=>download('scrapshift-orders.csv',template,'text/csv;charset=utf-8'));
+  click('apply-csv',()=>{
+    try {
+      state.orders=parseOrders(input.value);
+      modal.close();
+      showOrders();
+      execute();
+    } catch (error) {modalError(error.message);}
+  });
+}
+
+function exportDialog() {
+  const {report,sheet,packet,revision}=state;
+  if (!report || state.view!==report.rounds.length-1 || state.marking) return;
+  present('Export checked plan',exportHTML(report,sheet,packet?.sha256),'export-modal');
+  const name='scrapshift-'+(packet?.sha256.slice(0,10)??'layout');
+  for (const button of modal.querySelectorAll('[data-download]')) button.onclick=()=>{
+    if (state.revision!==revision) return modal.close();
+    const format=button.dataset.download;
+    if (format==='csv') download(name+'.csv',manifest(report),'text/csv;charset=utf-8');
+    if (format==='svg') download(name+'.svg',drawing(report),'image/svg+xml');
+    if (format==='json' && packet) download(name+'.json',JSON.stringify(packet,null,2)+'\n','application/json');
+  };
+  click('print-plan',()=>{
+    if (state.revision!==revision) return modal.close();
+    const area=el('print');
+    area.innerHTML=`<h1>Scrapshift · Layout review</h1><p>${sheet.width} × ${sheet.height} mm · ${sheet.pad} mm allowance per side · Upper-left origin. Diagram scaled to page.</p>`+
+      drawing(report).replace(/^<\?xml[^\n]+\n/,'')+el('content').querySelector('table').outerHTML+
+      `<p>Pending pieces · ${report.rounds.at(-1).unplaced.join(', ')||'none'}</p><p>Verify the physical stock and every measurement before cutting.</p>`;
+    modal.close();
+    window.print();
+  });
+}
+
+function traceDialog() {
+  if (!state.report) return;
+  present('Run trace',traceHTML(state.report,state.sheet),'trace-modal');
+  for (const btn of modal.querySelectorAll('[data-jump]')) btn.onclick=()=>{
+    modal.close();
+    showView(Number(btn.dataset.jump));
+    revealBoard();
+  };
+}
+function revealBoard() {
+  const b=el('board').getBoundingClientRect();
+  if (b.top<0 || b.top>innerHeight/2) el('board').scrollIntoView({block:'start'});
+}
+
+function marking(open) {
+  state.marking=open;
+  state.marks=new Set(state.manual);
+  state.stroke=null;
+  state.cursor=0;
+  state.byKey=false;
+  render();
+  if (open) el('mark-grid').focus({preventScroll:true});
+  else el('mark').focus({preventScroll:true});
+}
+function pointerCell(e) {
+  const bounds=el('mark-grid').getBoundingClientRect();
+  const {width,height,pitch,cols,rows}=state.sheet;
+  const x=Math.floor((e.clientX-bounds.left)/bounds.width*width/pitch);
+  const y=Math.floor((e.clientY-bounds.top)/bounds.height*height/pitch);
+  return (x>=0 && y>=0 && x<cols && y<rows)?y*cols+x:null;
+}
+function ink(cell,add) {
+  if (add) state.marks.add(cell);
+  else state.marks.delete(cell);
+  state.cursor=cell;
+}
+function drag(e) {
+  const cell=pointerCell(e);
+  if (!state.stroke || cell===null || state.stroke.id!==e.pointerId) return;
+  // Fill intervening cells even when the pointer skipped a frame.
+  const cols=state.sheet.cols, from=state.cursor;
+  const x=from%cols,y=Math.floor(from/cols);
+  const dx=cell%cols-x,dy=Math.floor(cell/cols)-y,steps=Math.max(1,Math.abs(dx),Math.abs(dy));
+  for (let i=1;i<=steps;i++) ink(Math.round(y+dy*i/steps)*cols+Math.round(x+dx*i/steps),state.stroke.add);
+  renderPlot();
+}
+function expand() {
+  state.expanded=!state.expanded;
+  document.body.classList.toggle('expanded',state.expanded);
+  const label=state.expanded?'Close enlarged layout':'Enlarge layout';
+  el('expand').title=label;
+  el('expand').setAttribute('aria-label',label);
+  el('expand').innerHTML=icon(state.expanded?'collapse':'expand');
+  for (const selector of ['.mast','.sheet-line','.controls','#trail','footer','.skip']) {
+    document.querySelector(selector).inert=state.expanded;
+  }
+  el('expand').focus({preventScroll:true});
+}
+
+hydrate();
+click('guide',()=>present('Quick guide',guideHTML()));
+click('close',()=>modal.close());
+modal.addEventListener('click',e=>{
+  if (e.target.closest('[data-close]')) modal.close();
+  if (e.target===modal) {
+    const b=modal.getBoundingClientRect();
+    if (e.clientX<b.left || e.clientX>b.right || e.clientY<b.top || e.clientY>b.bottom) modal.close();
+  }
+});
+click('samples',sampleDialog);
+click('reset',()=>useSample(state.sample||samples[0]));
+click('upload',()=>sheetDialog(true));
+click('settings',()=>sheetDialog(false));
+click('import',csvDialog);
+click('run',()=>{execute();revealBoard();});
+click('export',exportDialog);
+click('expand',expand);
+click('mark',()=>marking(!state.marking));
+click('discard-marks',()=>marking(false));
+click('clear-marks',()=>{state.marks.clear();renderPlot();});
+click('apply-marks',()=>{
+  state.manual=[...state.marks].sort((a,b)=>a-b);
+  marking(false);
+  execute();
+});
+click('work',e=>{
+  if (e.target.closest('[data-trace]')) traceDialog();
+  const target=e.target.closest('[data-view]');
+  if (target) {
+    showView(Number(target.dataset.view));
+    if (target.closest('#trail')) revealBoard();
+  }
+});
+click('add',()=>{
+  let n=state.orders.length+1;
+  while (state.orders.some(o=>String(o.id).toLowerCase()==='part'+n)) n++;
+  state.orders.push({id:'Part'+n,w:90,h:70,qty:1,rotate:true,rush:false});
+  edited();
+  showOrders(state.orders.length-1);
+});
+listen('rows','input',e=>{
+  const target=e.target;
+  if (!target.matches('input')) return;
+  const order=state.orders[Number(target.closest('[data-line]').dataset.line)];
+  order[target.name]=target.value;
+  edited();
+});
+click('rows',e=>{
+  const btn=e.target.closest('button');
+  if (!btn) return;
+  const i=Number(btn.closest('[data-line]').dataset.line);
+  if (btn.name==='remove') {
+    state.orders.splice(i,1);
+    showOrders();
+    (el('rows').children[Math.min(i,state.orders.length-1)]?.querySelector('input')||el('add')).focus();
+  } else {
+    const order=state.orders[i];
+    order[btn.name]=!order[btn.name];
+    btn.setAttribute('aria-pressed',String(order[btn.name]));
+  }
+  edited();
+});
+function highlight(id) {
+  for (const p of el('overlay').querySelectorAll('.piece')) p.classList.toggle('highlight',p.dataset.part===id);
+  for (const row of el('rows').children) row.classList.toggle('highlight',state.orders[Number(row.dataset.line)]?.id===id);
+}
+for (const event of ['mouseover','focusin']) listen('rows',event,e=>{
+  const row=e.target.closest('[data-line]');
+  if (row) highlight(state.orders[Number(row.dataset.line)].id);
+});
+for (const event of ['mouseleave','focusout']) listen('rows',event,()=>highlight(null));
+listen('overlay','mouseover',e=>highlight(e.target.closest('.piece')?.dataset.part||null));
+listen('overlay','mouseleave',()=>highlight(null));
+
+listen('mark-grid','pointerdown',e=>{
+  if (!state.marking || e.button!==0 || state.stroke) return;
+  const cell=pointerCell(e);
+  if (cell===null) return;
+  state.byKey=false;
+  state.stroke={id:e.pointerId,add:!state.marks.has(cell)};
+  e.currentTarget.setPointerCapture(e.pointerId);
+  ink(cell,state.stroke.add);
+  renderPlot();
+});
+listen('mark-grid','pointermove',drag);
+for (const name of ['pointerup','pointercancel','lostpointercapture']) listen('mark-grid',name,e=>{
+  if (e.pointerId===state.stroke?.id) state.stroke=null;
+});
+listen('mark-grid','keydown',e=>{
+  const {cols,rows}=state.sheet;
+  let x=state.cursor%cols, y=Math.floor(state.cursor/cols);
+  if (e.key==='ArrowRight') x=Math.min(cols-1,x+1);
+  else if (e.key==='ArrowLeft') x=Math.max(0,x-1);
+  else if (e.key==='ArrowUp') y=Math.max(0,y-1);
+  else if (e.key==='ArrowDown') y=Math.min(rows-1,y+1);
+  else if (e.key===' ' || e.key==='Enter') ink(state.cursor,!state.marks.has(state.cursor));
+  else return;
+  e.preventDefault();
+  state.cursor=y*cols+x;
+  state.byKey=true;
+  renderPlot();
+});
+document.addEventListener('keydown',e=>{
+  if (e.key!=='Escape' || modal.open) return;
+  if (state.marking) marking(false);
+  else if (state.expanded) expand();
+});
+new ResizeObserver(()=>{if (state.sheet) measurePlot(state.sheet);}).observe(el('bench'));
+useSample(samples[0]);
+
+return {};
+})();
+</script>
+</body>
+</html>

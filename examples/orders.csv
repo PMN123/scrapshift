@@ -1,0 +1,5 @@
+id,width_mm,height_mm,qty,rotate,rush
+Fascia,230,150,1,1,1
+Window,170,130,2,1,0
+Panel,150,110,2,1,0
+Decal,130,90,3,1,0

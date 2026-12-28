@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self' blob:; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="theme-color" content="#123d34">
+  <meta name="description" content="Fit rectangular orders around visible damage in leftover sign vinyl. Inspect the proposed cuts and export a measured layout, locally in your browser.">
+  <title>Scrapshift · Vinyl cut planner</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to planner</a>
+<header class="mast">
+  <div class="wrap row spread">
+    <div class="row brand">
+      <svg width="39" height="39" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect width="48" height="48" rx="12" fill="#113d34"/>
+        <path d="M8 18 18 8H40L30 18H8ZM8 40l10-10h22L30 40H8Z" fill="#c4fb76"/>
+        <path d="M8 20h22l10 8H18Z" fill="#78deb1"/>
+      </svg>
+      <span>Scrapshift</span><span class="descriptor">Vinyl cut planner</span>
+    </div>
+    <div class="row mast-right">
+      <span class="local row" title="Photos and orders stay in this tab."><i data-icon="shield"></i>Runs locally</span>
+      <button id="guide" class="quiet"><i data-icon="help"></i>Quick guide</button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="work">
+  <section class="sheet-line row spread" aria-label="Current sheet and export">
+    <div>
+      <div class="row title-line">
+        <h1><button id="samples" aria-haspopup="dialog" title="Choose a sample or reset this sheet"><span id="sheet-title">Cobalt blue</span><i data-icon="chevron"></i></button></h1>
+        <span class="badge" id="source-tag">Sample</span>
+      </div>
+      <button class="info" id="settings" title="Edit sheet measurements"><i data-icon="ruler"></i><span id="dimensions">600 × 400 mm</span><span class="sep"></span><span id="allowance">5 mm allowance</span><i data-icon="pencil"></i></button>
+    </div>
+    <div class="row actions">
+      <button id="upload" class="button"><i data-icon="upload"></i>Load photo</button>
+      <button id="export" class="button solid" disabled><i data-icon="download"></i>Export plan</button>
+    </div>
+  </section>
+
+  <noscript>Enable JavaScript to run the inspection and planner on this device.</noscript>
+  <div id="warning" role="alert" hidden></div>
+  <div class="workspace">
+    <section class="board card" aria-label="Remnant and candidate layouts" id="board">
+      <div class="board-head row spread">
+        <div id="views" class="segmented row" role="group" aria-label="Layout stage"></div>
+        <div class="row board-buttons">
+          <button class="quiet" id="mark" aria-pressed="false"><i data-icon="brush"></i>Mark damage</button>
+          <button id="expand" class="icon" title="Enlarge layout" aria-label="Enlarge layout"><i data-icon="expand"></i></button>
+        </div>
+      </div>
+      <div class="bench" id="bench">
+        <div class="plot" id="plot">
+          <canvas id="scan" aria-hidden="true"></canvas>
+          <svg id="overlay" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan view" preserveAspectRatio="none"></svg>
+          <div aria-hidden="true" class="ruler across" id="x-axis"></div>
+          <div aria-hidden="true" class="ruler down" id="y-axis"></div>
+          <span class="unit">mm</span>
+          <div id="mark-grid" tabindex="0" role="application" aria-label="Exclude grid cells. Move with arrows and toggle a cell with space or enter." hidden></div>
+        </div>
+        <div id="view-status" class="visually-hidden" role="status"></div>
+      </div>
+      <div class="board-foot" id="legend"></div>
+      <div class="mark-foot" id="mark-foot" hidden>
+        <span id="marks" aria-live="polite"></span>
+        <div class="row"><button id="clear-marks" class="quiet">Clear</button><button id="discard-marks" class="quiet">Cancel</button><button id="apply-marks" class="button small solid">Replan</button></div>
+      </div>
+      <div id="preview-caption" aria-live="polite" hidden></div>
+    </section>
+    <aside class="controls" aria-label="Plan and orders">
+      <section id="outcome" class="report card" aria-label="Plan summary"></section>
+      <section class="orders card" aria-label="Cut list">
+        <div class="row spread order-heading">
+          <h2>Cut list <span class="inline-unit">mm</span></h2>
+          <button class="quiet" id="import"><i data-icon="table"></i>Import CSV</button>
+        </div>
+        <div class="order-row column-names" aria-hidden="true">
+          <span>Part ID</span><span>W</span><span>H</span><span>Qty</span>
+          <span title="Allow 90° rotation"><i data-icon="rotate"></i></span>
+          <span title="Rush priority"><i data-icon="flag"></i></span><span></span>
+        </div>
+        <div id="rows"></div>
+        <div class="row spread below-list">
+          <button id="add" class="quiet"><i data-icon="plus"></i>Add part</button>
+          <span id="count"></span>
+        </div>
+        <div class="row order-key"><span class="row"><i data-icon="rotate"></i>Allow rotation</span><span class="row"><i data-icon="flag"></i>Rush priority</span></div>
+        <button id="run" class="button run"><i data-icon="play"></i>Run planner</button>
+      </section>
+    </aside>
+  </div>
+  <section class="trail card" id="trail" aria-label="Inspection history"></section>
+  <footer class="row spread"><span>Check the physical sheet and dimensions before cutting.</span><button id="reset" class="quiet"><i data-icon="reset"></i>Restore sample</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="modal-head row spread"><h2 id="modal-title"></h2><button class="icon" id="close" aria-label="Close dialog"><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div class="visually-hidden" role="status" id="announce"></div>
+<div id="print" aria-hidden="true"></div>
+<script type="module" src="./src/app.mjs"></script>
+</body>
+</html>

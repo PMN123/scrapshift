@@ -1,0 +1,15 @@
+{
+  "name": "scrapshift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A local vision and planning agent for sign-vinyl remnants",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "node tools/serve.mjs",
+    "build": "node tools/build.mjs"
+  }
+}

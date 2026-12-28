@@ -1,0 +1,9 @@
+piece,status,x_mm,y_mm,width_mm,height_mm,rotated_90,rush,allowance_mm,stock_w_mm,stock_h_mm
+Fascia.1,placed,5,5,230,150,0,1,5,600,400
+Window.1,placed,145,225,130,170,1,0,5,600,400
+Window.2,placed,465,5,130,170,1,0,5,600,400
+Panel.1,placed,285,245,110,150,1,0,5,600,400
+Panel.2,placed,405,245,110,150,1,0,5,600,400
+Decal.1,placed,5,165,130,90,0,0,5,600,400
+Decal.2,placed,245,5,90,130,1,0,5,600,400
+Decal.3,placed,285,145,130,90,0,0,5,600,400
